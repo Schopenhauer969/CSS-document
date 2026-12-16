@@ -1,2266 +1,1837 @@
-# 🎨 CSS Beginner to Advanced — Complete GitHub Guide
+# Complete CSS Course: Beginner to Advanced
 
-A complete **CSS (Cascading Style Sheets)** learning guide from **beginner to advanced**, including explanations, examples, best practices, responsive design, Flexbox, Grid, animations, variables, modern CSS, and projects.
+A practical CSS guide with explanations, examples, and complete projects. Use this README as a learning path and reference.
 
-> **Language:** English + Khmer
-> **Level:** Beginner → Intermediate → Advanced
-> **Purpose:** Learning, practice, projects, and GitHub README documentation
+## Table of Contents
 
----
-
-# 📚 Table of Contents
-
-* [1. What is CSS?](#1-what-is-css)
-* [2. How CSS Works](#2-how-css-works)
-* [3. Ways to Add CSS](#3-ways-to-add-css)
-* [4. CSS Syntax](#4-css-syntax)
-* [5. Selectors](#5-selectors)
-* [6. Colors](#6-colors)
-* [7. Units](#7-units)
-* [8. Fonts and Text](#8-fonts-and-text)
-* [9. Backgrounds](#9-backgrounds)
-* [10. Borders](#10-borders)
-* [11. Width and Height](#11-width-and-height)
-* [12. Margin and Padding](#12-margin-and-padding)
-* [13. Box Model](#13-box-model)
-* [14. Display](#14-display)
-* [15. Position](#15-position)
-* [16. z-index](#16-z-index)
-* [17. Overflow](#17-overflow)
-* [18. Pseudo-classes](#18-pseudo-classes)
-* [19. Pseudo-elements](#19-pseudo-elements)
-* [20. Combinators](#20-combinators)
-* [21. Specificity](#21-specificity)
-* [22. CSS Variables](#22-css-variables)
-* [23. Flexbox](#23-flexbox)
-* [24. CSS Grid](#24-css-grid)
-* [25. Responsive Design](#25-responsive-design)
-* [26. Media Queries](#26-media-queries)
-* [27. Transitions](#27-transitions)
-* [28. Transforms](#28-transforms)
-* [29. Animations](#29-animations)
-* [30. Gradients](#30-gradients)
-* [31. Shadows](#31-shadows)
-* [32. Opacity](#32-opacity)
-* [33. CSS Functions](#33-css-functions)
-* [34. calc()](#34-calc)
-* [35. min(), max(), clamp()](#35-min-max-clamp)
-* [36. CSS Nesting](#36-css-nesting)
-* [37. CSS Logical Properties](#37-css-logical-properties)
-* [38. Object Fit](#38-object-fit)
-* [39. Filters](#39-filters)
-* [40. Custom Fonts](#40-custom-fonts)
-* [41. CSS @import](#41-css-import)
-* [42. CSS Layers](#42-css-layers)
-* [43. Container Queries](#43-container-queries)
-* [44. Dark Mode](#44-dark-mode)
-* [45. Accessibility](#45-accessibility)
-* [46. CSS Architecture](#46-css-architecture)
-* [47. Performance](#47-performance)
-* [48. Best Practices](#48-best-practices)
-* [49. Beginner Project](#49-beginner-project)
-* [50. Intermediate Project](#50-intermediate-project)
-* [51. Advanced Project](#51-advanced-project)
-* [52. CSS Learning Roadmap](#52-css-learning-roadmap)
+1. What Is CSS?
+2. Adding CSS to HTML
+3. CSS Syntax and Comments
+4. Selectors
+5. Cascade, Specificity, and Inheritance
+6. Colors and Units
+7. Box Model
+8. Display and Visibility
+9. Sizing and Overflow
+10. Typography
+11. Backgrounds, Borders, and Shadows
+12. Pseudo-Classes and Pseudo-Elements
+13. Positioning and Stacking
+14. Flexbox
+15. CSS Grid
+16. Responsive Design
+17. Container Queries
+18. Forms and Focus States
+19. Transitions and Transforms
+20. Animations
+21. CSS Custom Properties
+22. CSS Functions
+23. Advanced Selectors
+24. Cascade Layers and Feature Queries
+25. CSS Nesting
+26. BEM and CSS Architecture
+27. Accessibility
+28. Performance
+29. Debugging
+30. Complete Responsive Project
+31. Practice Exercises
+32. CSS Cheat Sheet
+33. Recommended Learning Order
 
 ---
 
-# 1. What is CSS?
+# 1. What Is CSS?
 
-## English
+**CSS (Cascading Style Sheets)** is a stylesheet language used to control the appearance and layout of HTML documents.
 
-**CSS (Cascading Style Sheets)** is a stylesheet language used to control the appearance and layout of HTML elements.
+HTML defines the structure of a webpage. CSS controls how that structure looks.
 
-HTML provides the structure:
+CSS is used to:
 
-```html
-<h1>Hello World</h1>
-```
+- Change colors and backgrounds.
+- Style text and fonts.
+- Control spacing and dimensions.
+- Create website layouts.
+- Make responsive websites.
+- Add transitions and animations.
 
-CSS provides the design:
+### First CSS example
 
-```css
-h1 {
-  color: blue;
-  font-size: 40px;
-}
-```
-
-## Khmer
-
-**CSS (Cascading Style Sheets)** គឺជា language ដែលប្រើសម្រាប់កំណត់ **រូបរាង, ពណ៌, ទំហំ, spacing និង layout** របស់ HTML។
-
-* HTML = Structure
-* CSS = Design
-* JavaScript = Behavior
-
-### Example
+**index.html**
 
 ```html
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-  <title>CSS Example</title>
-
-  <style>
-    h1 {
-      color: blue;
-      font-size: 40px;
-    }
-  </style>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My First CSS Website</title>
+    <link rel="stylesheet" href="style.css">
 </head>
-
 <body>
 
-  <h1>Hello CSS</h1>
+    <main class="card">
+        <h1>Hello CSS!</h1>
+        <p>Welcome to my first CSS website.</p>
+        <button>Get Started</button>
+    </main>
 
 </body>
 </html>
 ```
 
----
+**style.css**
 
-# 2. How CSS Works
+```css
+body {
+    margin: 0;
+    min-height: 100vh;
+    display: grid;
+    place-items: center;
+    font-family: Arial, sans-serif;
+    background-color: #f1f5f9;
+}
 
-CSS connects selectors to declarations.
+.card {
+    width: min(90%, 400px);
+    padding: 30px;
+    text-align: center;
+    background-color: white;
+    border-radius: 15px;
+    box-shadow: 0 10px 25px rgb(0 0 0 / 10%);
+}
+
+h1 {
+    color: #2563eb;
+}
+
+p {
+    color: #475569;
+}
+
+button {
+    padding: 10px 20px;
+    color: white;
+    background-color: #2563eb;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+}
+```
+
+**Explanation:**
+
+- `body` styles the entire webpage.
+- `.card` selects the element with the card class.
+- `padding` creates inner spacing.
+- `background-color` changes the background.
+- `border-radius` rounds the corners.
+- `box-shadow` creates a shadow.
+
+# 2. Adding CSS to HTML
+
+There are three methods.
+
+### 2.1 External CSS
+
+Recommended for real projects.
+
+```html
+<head>
+    <link rel="stylesheet" href="style.css">
+</head>
+```
+
+### 2.2 Internal CSS
+
+CSS is written inside the HTML document.
+
+```html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <title>Internal CSS</title>
+
+    <style>
+        body {
+            background-color: lightblue;
+        }
+
+        h1 {
+            color: darkblue;
+        }
+    </style>
+</head>
+<body>
+    <h1>Hello World</h1>
+</body>
+</html>
+```
+
+### 2.3 Inline CSS
+
+CSS is written directly inside an HTML element.
+
+```html
+<h1 style="color: red; font-size: 40px;">
+    Hello World
+</h1>
+```
+
+**Best practice:** Use external CSS for normal application development because it makes your code easier to organize, reuse, and maintain.
+
+# 3. CSS Syntax and Comments
+
+CSS syntax consists of a selector and a declaration block.
 
 ```css
 selector {
-  property: value;
+    property: value;
 }
 ```
 
 Example:
 
 ```css
-p {
-  color: red;
-  font-size: 20px;
+h1 {
+    color: blue;
+    font-size: 36px;
+    text-align: center;
 }
 ```
 
 Explanation:
 
-```text
-p          → Selector
-color      → Property
-red        → Value
-font-size  → Property
-20px       → Value
-```
+- `h1` is the selector.
+- `color` is a property.
+- `blue` is its value.
+- `font-size` controls text size.
+- Each declaration ends with a semicolon.
 
-## Khmer
-
-CSS ដំណើរការដោយជ្រើសរើស HTML element ហើយកំណត់ style ទៅលើវា។
+### CSS comments
 
 ```css
-p {
-  color: red;
-}
-```
+/* This is a CSS comment */
 
-មានន័យថា៖
-
-> `<p>` ទាំងអស់នឹងមានអក្សរពណ៌ក្រហម។
-
----
-
-# 3. Ways to Add CSS
-
-There are 3 common ways to add CSS.
-
-## 3.1 Inline CSS
-
-```html
-<h1 style="color: red;">Hello</h1>
-```
-
-### Khmer
-
-CSS សរសេរផ្ទាល់នៅក្នុង HTML element។
-
----
-
-## 3.2 Internal CSS
-
-```html
-<!DOCTYPE html>
-<html>
-<head>
-
-  <style>
-    h1 {
-      color: blue;
-    }
-  </style>
-
-</head>
-
-<body>
-
-  <h1>Hello</h1>
-
-</body>
-</html>
-```
-
----
-
-## 3.3 External CSS
-
-### index.html
-
-```html
-<!DOCTYPE html>
-<html lang="en">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-  <title>External CSS</title>
-
-  <link rel="stylesheet" href="style.css">
-</head>
-
-<body>
-
-  <h1>Hello CSS</h1>
-
-</body>
-</html>
-```
-
-### style.css
-
-```css
-h1 {
-  color: blue;
-  font-size: 40px;
-}
-```
-
-### Recommended
-
-For real projects, **External CSS** is usually the cleanest approach.
-
----
-
-# 4. CSS Syntax
-
-Basic syntax:
-
-```css
-selector {
-  property: value;
-}
-```
-
-Example:
-
-```css
 body {
-  background-color: white;
-  color: black;
+    background-color: white;
 }
 
-h1 {
-  font-size: 40px;
-  text-align: center;
-}
+/*
+   Multiple-line
+   CSS comment
+*/
 ```
 
-## Khmer
+Comments help developers understand their code.
 
-* Selector → ជ្រើសរើស element
-* Property → អ្វីដែលយើងចង់កែ
-* Value → តម្លៃដែលយើងកំណត់
+# 4. CSS Selectors
 
----
+Selectors specify which HTML elements CSS should style.
 
-# 5. Selectors
-
-Selectors are used to select HTML elements.
-
-## 5.1 Element Selector
+### 4.1 Element selector
 
 ```css
 p {
-  color: blue;
+    color: blue;
 }
 ```
 
----
+Styles every paragraph.
 
-## 5.2 Class Selector
+### 4.2 Class selector
 
 HTML:
 
 ```html
-<p class="title">Hello</p>
+<p class="description">Hello CSS</p>
 ```
 
 CSS:
 
 ```css
-.title {
-  color: red;
+.description {
+    color: green;
+    font-size: 20px;
 }
 ```
 
----
+A class starts with a dot (`.`) in CSS.
 
-## 5.3 ID Selector
+### 4.3 ID selector
 
 HTML:
 
 ```html
-<p id="main-title">Hello</p>
+<h1 id="title">My Website</h1>
 ```
 
 CSS:
 
 ```css
-#main-title {
-  color: green;
+#title {
+    color: red;
 }
 ```
 
----
+An ID starts with `#`.
 
-## 5.4 Universal Selector
+### 4.4 Universal selector
 
 ```css
 * {
-  margin: 0;
-  padding: 0;
+    box-sizing: border-box;
 }
 ```
 
----
+Selects every element.
 
-## 5.5 Multiple Selectors
+### 4.5 Group selector
 
 ```css
-h1,
-h2,
-p {
-  font-family: Arial, sans-serif;
+h1, h2, p {
+    font-family: Arial, sans-serif;
 }
 ```
 
----
+Applies the same declarations to multiple selectors.
 
-## Full Example
-
-```html
-<!DOCTYPE html>
-<html lang="en">
-<head>
-  <meta charset="UTF-8">
-
-  <title>CSS Selectors</title>
-
-  <style>
-
-    * {
-      box-sizing: border-box;
-    }
-
-    h1 {
-      color: blue;
-    }
-
-    .description {
-      color: green;
-    }
-
-    #special {
-      color: red;
-    }
-
-  </style>
-</head>
-
-<body>
-
-  <h1>CSS Selectors</h1>
-
-  <p class="description">
-    This is a class selector.
-  </p>
-
-  <p id="special">
-    This is an ID selector.
-  </p>
-
-</body>
-</html>
-```
-
----
-
-# 6. Colors
-
-CSS supports several color formats.
-
-## Named Colors
-
-```css
-h1 {
-  color: red;
-}
-```
-
-## HEX
-
-```css
-h1 {
-  color: #ff0000;
-}
-```
-
-## RGB
-
-```css
-h1 {
-  color: rgb(255, 0, 0);
-}
-```
-
-## RGBA
-
-```css
-h1 {
-  color: rgba(255, 0, 0, 0.5);
-}
-```
-
-## HSL
-
-```css
-h1 {
-  color: hsl(0, 100%, 50%);
-}
-```
-
-## Full Example
-
-```html
-<!DOCTYPE html>
-<html lang="en">
-<head>
-  <meta charset="UTF-8">
-
-  <title>CSS Colors</title>
-
-  <style>
-
-    .red {
-      color: red;
-    }
-
-    .hex {
-      color: #2563eb;
-    }
-
-    .rgb {
-      color: rgb(34, 197, 94);
-    }
-
-    .rgba {
-      color: rgba(239, 68, 68, 0.7);
-    }
-
-    .hsl {
-      color: hsl(270, 70%, 50%);
-    }
-
-  </style>
-</head>
-
-<body>
-
-  <p class="red">Named Color</p>
-  <p class="hex">HEX Color</p>
-  <p class="rgb">RGB Color</p>
-  <p class="rgba">RGBA Color</p>
-  <p class="hsl">HSL Color</p>
-
-</body>
-</html>
-```
-
----
-
-# 7. Units
-
-CSS units are used for sizes.
-
-## Absolute Units
-
-```css
-px
-```
-
-Example:
-
-```css
-h1 {
-  font-size: 32px;
-}
-```
-
-## Relative Units
-
-Common units:
-
-```text
-%
-em
-rem
-vw
-vh
-vmin
-vmax
-```
-
-Example:
-
-```css
-.container {
-  width: 80%;
-}
-
-.title {
-  font-size: 2rem;
-}
-
-.hero {
-  min-height: 100vh;
-}
-```
-
-## Khmer
-
-* `px` → ទំហំថេរ
-* `%` → ទាក់ទងនឹង parent
-* `rem` → ទាក់ទងនឹង root font-size
-* `em` → ទាក់ទងនឹង font-size របស់ element/context
-* `vw` → viewport width
-* `vh` → viewport height
-
----
-
-# 8. Fonts and Text
-
-Important properties:
-
-```css
-font-family
-font-size
-font-weight
-font-style
-line-height
-letter-spacing
-text-align
-text-decoration
-text-transform
-```
-
-## Full Example
-
-```html
-<!DOCTYPE html>
-<html lang="en">
-<head>
-  <meta charset="UTF-8">
-
-  <title>CSS Typography</title>
-
-  <style>
-
-    body {
-      font-family: Arial, sans-serif;
-    }
-
-    h1 {
-      font-size: 40px;
-      font-weight: 700;
-      text-align: center;
-      text-transform: uppercase;
-    }
-
-    p {
-      font-size: 18px;
-      line-height: 1.6;
-      letter-spacing: 0.5px;
-    }
-
-    a {
-      text-decoration: none;
-    }
-
-  </style>
-</head>
-
-<body>
-
-  <h1>Typography</h1>
-
-  <p>
-    CSS allows us to control the appearance of text.
-  </p>
-
-  <a href="#">Read More</a>
-
-</body>
-</html>
-```
-
----
-
-# 9. Backgrounds
-
-CSS background properties:
-
-```css
-background-color
-background-image
-background-size
-background-position
-background-repeat
-```
-
-Example:
-
-```css
-.hero {
-  background-color: #111827;
-
-  background-image: url("hero.jpg");
-
-  background-size: cover;
-  background-position: center;
-  background-repeat: no-repeat;
-}
-```
-
-## Khmer
-
-`background-size: cover` មានន័យថា image នឹងព្យាយាមគ្របដណ្តប់ container ទាំងមូល។
-
----
-
-# 10. Borders
-
-```css
-.box {
-  border: 2px solid black;
-  border-radius: 10px;
-}
-```
-
-Individual borders:
-
-```css
-.box {
-  border-top: 2px solid red;
-  border-right: 2px solid blue;
-  border-bottom: 2px solid green;
-  border-left: 2px solid black;
-}
-```
-
----
-
-# 11. Width and Height
-
-```css
-.box {
-  width: 300px;
-  height: 200px;
-}
-```
-
-Responsive:
-
-```css
-.container {
-  width: 100%;
-  max-width: 1200px;
-}
-```
-
-Other properties:
-
-```css
-min-width
-max-width
-min-height
-max-height
-```
-
----
-
-# 12. Margin and Padding
-
-## Margin
-
-Space outside an element.
-
-```css
-.box {
-  margin: 20px;
-}
-```
-
-## Padding
-
-Space inside an element.
-
-```css
-.box {
-  padding: 20px;
-}
-```
-
-Example:
-
-```css
-.card {
-  margin: 30px;
-  padding: 20px;
-}
-```
-
-## Khmer
-
-```text
-Margin  = ចន្លោះខាងក្រៅ
-Padding = ចន្លោះខាងក្នុង
-```
-
----
-
-# 13. Box Model
-
-Every HTML element can be understood as:
-
-```text
-┌──────────────────────────────┐
-│            Margin            │
-│  ┌────────────────────────┐  │
-│  │         Border         │  │
-│  │  ┌──────────────────┐  │  │
-│  │  │      Padding     │  │  │
-│  │  │  ┌────────────┐  │  │  │
-│  │  │  │  Content   │  │  │  │
-│  │  │  └────────────┘  │  │  │
-│  │  └──────────────────┘  │  │
-│  └────────────────────────┘  │
-└──────────────────────────────┘
-```
-
-Recommended:
-
-```css
-* {
-  box-sizing: border-box;
-}
-```
-
-This makes width/height calculations easier.
-
----
-
-# 14. Display
-
-Common values:
-
-```css
-block
-inline
-inline-block
-none
-flex
-grid
-```
-
-Example:
-
-```css
-.hidden {
-  display: none;
-}
-
-.container {
-  display: flex;
-}
-```
-
-## Block
-
-```css
-div {
-  display: block;
-}
-```
-
-## Inline
-
-```css
-span {
-  display: inline;
-}
-```
-
-## Inline-block
-
-```css
-button {
-  display: inline-block;
-}
-```
-
----
-
-# 15. Position
-
-CSS position values:
-
-```text
-static
-relative
-absolute
-fixed
-sticky
-```
-
-## Relative
-
-```css
-.parent {
-  position: relative;
-}
-```
-
-## Absolute
-
-```css
-.child {
-  position: absolute;
-  top: 0;
-  right: 0;
-}
-```
-
-## Fixed
-
-```css
-.button {
-  position: fixed;
-  right: 20px;
-  bottom: 20px;
-}
-```
-
-## Sticky
-
-```css
-.navbar {
-  position: sticky;
-  top: 0;
-}
-```
-
-## Full Example
-
-```html
-<!DOCTYPE html>
-<html lang="en">
-<head>
-  <meta charset="UTF-8">
-
-  <title>CSS Position</title>
-
-  <style>
-
-    .parent {
-      position: relative;
-      width: 400px;
-      height: 250px;
-      background: lightgray;
-    }
-
-    .child {
-      position: absolute;
-      top: 20px;
-      right: 20px;
-
-      padding: 20px;
-      background: black;
-      color: white;
-    }
-
-  </style>
-</head>
-
-<body>
-
-  <div class="parent">
-
-    <div class="child">
-      Absolute Element
-    </div>
-
-  </div>
-
-</body>
-</html>
-```
-
----
-
-# 16. z-index
-
-`z-index` controls stacking order.
-
-```css
-.box-one {
-  position: absolute;
-  z-index: 1;
-}
-
-.box-two {
-  position: absolute;
-  z-index: 2;
-}
-```
-
-Higher `z-index` normally appears above lower stacking levels when the elements participate in compatible stacking contexts.
-
----
-
-# 17. Overflow
-
-```css
-overflow: visible;
-overflow: hidden;
-overflow: scroll;
-overflow: auto;
-```
-
-Example:
-
-```css
-.box {
-  width: 300px;
-  height: 150px;
-
-  overflow: auto;
-}
-```
-
----
-
-# 18. Pseudo-classes
-
-Pseudo-classes describe a special state.
-
-Common examples:
-
-```css
-:hover
-:focus
-:active
-:visited
-:first-child
-:last-child
-:nth-child()
-:not()
-```
-
-Example:
-
-```css
-button:hover {
-  background: black;
-  color: white;
-}
-```
-
-### Full Example
-
-```html
-<!DOCTYPE html>
-<html lang="en">
-<head>
-  <meta charset="UTF-8">
-
-  <title>Pseudo Classes</title>
-
-  <style>
-
-    button {
-      padding: 12px 20px;
-      border: none;
-      cursor: pointer;
-    }
-
-    button:hover {
-      background: black;
-      color: white;
-    }
-
-    input:focus {
-      outline: 3px solid blue;
-    }
-
-    li:first-child {
-      font-weight: bold;
-    }
-
-    li:nth-child(2) {
-      color: red;
-    }
-
-  </style>
-</head>
-
-<body>
-
-  <button>Hover Me</button>
-
-  <br><br>
-
-  <input type="text" placeholder="Focus me">
-
-  <ul>
-    <li>First</li>
-    <li>Second</li>
-    <li>Third</li>
-  </ul>
-
-</body>
-</html>
-```
-
----
-
-# 19. Pseudo-elements
-
-Common pseudo-elements:
-
-```css
-::before
-::after
-::first-letter
-::first-line
-::selection
-```
-
-Example:
-
-```css
-.title::before {
-  content: "★ ";
-}
-```
-
-Full example:
-
-```html
-<!DOCTYPE html>
-<html lang="en">
-<head>
-  <meta charset="UTF-8">
-
-  <title>Pseudo Elements</title>
-
-  <style>
-
-    .title::before {
-      content: "★ ";
-    }
-
-    .title::after {
-      content: " ★";
-    }
-
-    p::first-letter {
-      font-size: 40px;
-      font-weight: bold;
-    }
-
-  </style>
-</head>
-
-<body>
-
-  <h1 class="title">CSS</h1>
-
-  <p>
-    CSS is used to style web pages.
-  </p>
-
-</body>
-</html>
-```
-
----
-
-# 20. Combinators
-
-## Descendant
+### 4.6 Descendant selector
 
 ```css
 .container p {
-  color: blue;
+    color: blue;
 }
 ```
 
-Selects any `p` inside `.container`.
+Selects all paragraphs inside `.container`, including nested descendants.
 
-## Child
+### 4.7 Child selector
 
 ```css
 .container > p {
-  color: red;
+    color: red;
 }
 ```
 
-Only direct children.
+Selects only direct paragraph children.
 
-## Adjacent sibling
+### 4.8 Adjacent sibling selector
 
 ```css
-h1 + p {
-  color: green;
+h2 + p {
+    color: green;
 }
 ```
 
-Selects the first `p` immediately after `h1`.
+Selects the first paragraph immediately following an `h2`.
 
-## General sibling
+### 4.9 General sibling selector
 
 ```css
-h1 ~ p {
-  color: purple;
+h2 ~ p {
+    color: purple;
 }
 ```
 
-Selects later sibling paragraphs.
+Selects subsequent paragraph siblings of an `h2`.
 
----
+### 4.10 Attribute selectors
 
-# 21. Specificity
+```css
+input[type="email"] {
+    border: 2px solid blue;
+}
 
-When multiple CSS rules target the same element, CSS uses the cascade and specificity to determine which declarations apply.
+a[href^="https"] {
+    color: green;
+}
 
-A simplified specificity order is:
-
-```text
-Inline styles
-ID
-Class / Attribute / Pseudo-class
-Element / Pseudo-element
+a[href$=".pdf"] {
+    font-weight: bold;
+}
 ```
+
+# 5. Cascade, Specificity, and Inheritance
+
+The cascade determines which CSS declarations are applied when multiple rules target the same element.
+
+### 5.1 Specificity
+
+Specificity helps determine which selector wins when declarations have the same cascade priority.
+
+General selector specificity:
+
+1. ID selectors.
+2. Class, attribute, and pseudo-class selectors.
+3. Element and pseudo-element selectors.
 
 Example:
 
 ```css
 p {
-  color: blue;
+    color: black;
 }
 
-.text {
-  color: green;
+.message {
+    color: green;
 }
 
 #message {
-  color: red;
+    color: blue;
 }
 ```
 
 HTML:
 
 ```html
-<p id="message" class="text">
-  Hello
+<p id="message" class="message">
+    Hello CSS
 </p>
 ```
 
-The ID selector wins over the class and element selector for `color`.
+The text becomes blue because the ID selector has greater specificity in this example.
 
-## Important
+### 5.2 Source order
 
-Avoid unnecessary use of:
-
-```css
-!important
-```
-
-Use it only when there is a good reason.
-
----
-
-# 22. CSS Variables
-
-CSS custom properties allow reusable values.
+When cascade priority and specificity are equal, the later declaration wins.
 
 ```css
-:root {
-  --primary-color: #2563eb;
-  --text-color: #111827;
-  --spacing: 20px;
+.title {
+    color: red;
 }
 
-button {
-  background: var(--primary-color);
-  color: white;
-  padding: var(--spacing);
+.title {
+    color: blue;
 }
 ```
 
-## Full Example
+The final text color is blue.
 
-```html
-<!DOCTYPE html>
-<html lang="en">
-<head>
-  <meta charset="UTF-8">
+### 5.3 Inheritance
 
-  <title>CSS Variables</title>
-
-  <style>
-
-    :root {
-      --primary: #2563eb;
-      --dark: #111827;
-      --space: 20px;
-    }
-
-    body {
-      margin: 0;
-      font-family: Arial, sans-serif;
-    }
-
-    .card {
-      padding: var(--space);
-      border: 2px solid var(--primary);
-    }
-
-    .button {
-      background: var(--primary);
-      color: white;
-      padding: 12px 20px;
-      border: none;
-    }
-
-  </style>
-</head>
-
-<body>
-
-  <div class="card">
-
-    <h1>CSS Variables</h1>
-
-    <button class="button">
-      Click Me
-    </button>
-
-  </div>
-
-</body>
-</html>
-```
-
----
-
-# 23. Flexbox
-
-Flexbox is one of the most important CSS layout systems.
-
-Use:
+Some properties are inherited from parent elements.
 
 ```css
-display: flex;
+body {
+    color: #333;
+    font-family: Arial, sans-serif;
+}
+```
+
+Text inside the body normally inherits these properties.
+
+Properties such as `margin` and `border` are not normally inherited.
+
+### 5.4 Important
+
+```css
+.title {
+    color: red !important;
+}
+```
+
+`!important` changes cascade priority. Avoid using it routinely because it makes styles harder to maintain.
+
+# 6. Colors and Units
+
+## 6.1 Color formats
+
+```css
+.colors {
+    color: red;
+    background-color: #2563eb;
+    border-color: rgb(0 0 255);
+}
+
+.transparent {
+    background-color: rgb(37 99 235 / 20%);
+}
+
+.hsl-example {
+    color: hsl(220 80% 50%);
+}
+```
+
+Supported formats include:
+
+- Named colors.
+- HEX.
+- RGB and RGBA.
+- HSL and HSLA.
+
+## 6.2 CSS units
+
+| Unit | Meaning |
+|---|---|
+| px | CSS pixels |
+| % | Percentage |
+| em | Relative to the element's font size |
+| rem | Relative to the root font size |
+| vw | 1% of viewport width |
+| vh | 1% of viewport height |
+| dvh | 1% of dynamic viewport height |
+| fr | Fraction of available Grid space |
+
+Example:
+
+```css
+.container {
+    width: 80%;
+    max-width: 1200px;
+    padding: 2rem;
+    margin: 2rem auto;
+}
+
+.title {
+    font-size: 3rem;
+}
+```
+
+**Tip:** Use `rem` for many typography and spacing values. Use flexible units to create responsive layouts.
+
+# 7. CSS Box Model
+
+Every HTML element is represented by a rectangular box.
+
+The box model contains:
+
+1. Content.
+2. Padding.
+3. Border.
+4. Margin.
+
+Example:
+
+```css
+.box {
+    width: 300px;
+    height: 200px;
+    padding: 20px;
+    border: 5px solid black;
+    margin: 20px;
+}
+```
+
+With the default `content-box`, the total content width plus padding and border is:
+
+300 + 40 + 10 = 350px.
+
+### Recommended box-sizing reset
+
+```css
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+}
+```
+
+With `border-box`, the declared width includes padding and border.
+
+### Margin shorthand
+
+```css
+.box {
+    margin: 10px;
+    margin: 10px 20px;
+    margin: 10px 20px 30px;
+    margin: 10px 20px 30px 40px;
+}
+```
+
+The four-value order is:
+
+Top, Right, Bottom, Left.
+
+### Padding shorthand
+
+```css
+.card {
+    padding: 20px;
+    padding: 10px 20px;
+}
+```
+
+### Logical spacing
+
+```css
+.card {
+    padding-inline: 20px;
+    padding-block: 10px;
+    margin-inline: auto;
+}
+```
+
+Logical properties make layouts more adaptable to different writing directions.
+
+# 8. Display and Visibility
+
+The `display` property controls how elements participate in layout.
+
+```css
+.block {
+    display: block;
+}
+
+.inline {
+    display: inline;
+}
+
+.inline-block {
+    display: inline-block;
+}
+
+.flex {
+    display: flex;
+}
+
+.grid {
+    display: grid;
+}
+
+.hidden {
+    display: none;
+}
+```
+
+Explanation:
+
+| Value | Description |
+|---|---|
+| block | Starts a new line and uses available inline space |
+| inline | Flows within text |
+| inline-block | Flows inline but supports width and height |
+| flex | Creates a Flexbox container |
+| grid | Creates a Grid container |
+| none | Removes the element from layout |
+
+### Visibility comparison
+
+```css
+.hidden {
+    display: none;
+}
+
+.invisible {
+    visibility: hidden;
+}
+
+.transparent {
+    opacity: 0;
+}
+```
+
+- `display: none` removes the element from layout.
+- `visibility: hidden` hides the element but preserves its space.
+- `opacity: 0` makes it transparent but does not automatically remove its interaction or keyboard-focus behavior.
+
+# 9. Sizing and Overflow
+
+```css
+.container {
+    width: 100%;
+    max-width: 1200px;
+    min-height: 300px;
+    overflow: auto;
+}
+
+.text {
+    overflow: hidden;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+}
+
+.scroll-box {
+    max-height: 200px;
+    overflow-y: auto;
+}
 ```
 
 Important properties:
 
-```css
-flex-direction
-justify-content
-align-items
-align-content
-gap
-flex-wrap
-flex
-flex-grow
-flex-shrink
-flex-basis
-```
+- `width`
+- `height`
+- `min-width`
+- `max-width`
+- `min-height`
+- `max-height`
+- `overflow`
+- `overflow-x`
+- `overflow-y`
 
-## Basic Example
+Overflow controls what happens when content is larger than its containing box.
+
+# 10. Typography
+
+Typography controls how text appears.
 
 ```css
-.container {
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  gap: 20px;
+body {
+    font-family: Arial, sans-serif;
+    font-size: 16px;
+    font-weight: 400;
+    line-height: 1.6;
+    color: #333;
+}
+
+h1 {
+    font-size: 40px;
+    font-weight: 700;
+    text-align: center;
+    letter-spacing: -1px;
+}
+
+p {
+    text-align: left;
+    text-decoration: none;
+    text-transform: none;
 }
 ```
 
-## Full Example
+Important properties:
 
-```html
-<!DOCTYPE html>
-<html lang="en">
-<head>
-  <meta charset="UTF-8">
+| Property | Purpose |
+|---|---|
+| font-family | Font type |
+| font-size | Text size |
+| font-weight | Text thickness |
+| font-style | Normal or italic |
+| line-height | Line spacing |
+| letter-spacing | Character spacing |
+| text-align | Text alignment |
+| text-decoration | Underline, overline, etc. |
+| text-transform | Uppercase or lowercase |
 
-  <title>Flexbox</title>
-
-  <style>
-
-    * {
-      box-sizing: border-box;
-    }
-
-    body {
-      margin: 0;
-      font-family: Arial, sans-serif;
-    }
-
-    .container {
-      min-height: 100vh;
-
-      display: flex;
-
-      justify-content: center;
-      align-items: center;
-
-      gap: 20px;
-      flex-wrap: wrap;
-
-      padding: 20px;
-    }
-
-    .box {
-      width: 150px;
-      height: 150px;
-
-      display: flex;
-      justify-content: center;
-      align-items: center;
-
-      background: #2563eb;
-      color: white;
-    }
-
-  </style>
-</head>
-
-<body>
-
-  <div class="container">
-
-    <div class="box">Box 1</div>
-    <div class="box">Box 2</div>
-    <div class="box">Box 3</div>
-
-  </div>
-
-</body>
-</html>
-```
-
-## Khmer
-
-Flexbox គឺសម្រាប់រៀបចំ elements ក្នុង row ឬ column។
-
-```text
-justify-content → រៀបចំតាម main axis
-align-items     → រៀបចំតាម cross axis
-gap             → ចន្លោះរវាង items
-flex-direction  → row / column
-```
-
----
-
-# 24. CSS Grid
-
-CSS Grid is useful for two-dimensional layouts.
+### Responsive typography
 
 ```css
-.container {
-  display: grid;
+h1 {
+    font-size: clamp(2rem, 5vw, 4rem);
 }
 ```
 
-Example:
+The value grows and shrinks within the defined limits.
+
+# 11. Backgrounds, Borders, and Shadows
 
 ```css
-.container {
-  display: grid;
+.card {
+    background-color: white;
+    background-image: linear-gradient(
+        135deg,
+        #dbeafe,
+        #eff6ff
+    );
 
-  grid-template-columns: repeat(3, 1fr);
+    background-position: center;
+    background-repeat: no-repeat;
+    background-size: cover;
 
-  gap: 20px;
+    border: 1px solid #ddd;
+    border-radius: 15px;
+
+    box-shadow: 0 8px 20px rgb(0 0 0 / 10%);
 }
 ```
 
-## Full Example
-
-```html
-<!DOCTYPE html>
-<html lang="en">
-<head>
-  <meta charset="UTF-8">
-
-  <title>CSS Grid</title>
-
-  <style>
-
-    * {
-      box-sizing: border-box;
-    }
-
-    body {
-      margin: 0;
-      font-family: Arial, sans-serif;
-    }
-
-    .grid {
-      display: grid;
-
-      grid-template-columns:
-        repeat(3, 1fr);
-
-      gap: 20px;
-
-      padding: 20px;
-    }
-
-    .card {
-      padding: 40px;
-
-      background: #e5e7eb;
-
-      text-align: center;
-    }
-
-    @media (max-width: 768px) {
-
-      .grid {
-        grid-template-columns: repeat(2, 1fr);
-      }
-
-    }
-
-    @media (max-width: 480px) {
-
-      .grid {
-        grid-template-columns: 1fr;
-      }
-
-    }
-
-  </style>
-</head>
-
-<body>
-
-  <div class="grid">
-
-    <div class="card">1</div>
-    <div class="card">2</div>
-    <div class="card">3</div>
-    <div class="card">4</div>
-    <div class="card">5</div>
-    <div class="card">6</div>
-
-  </div>
-
-</body>
-</html>
-```
-
-## Khmer
-
-Grid គឺល្អសម្រាប់ layout ដែលមាន **rows + columns**។
-
----
-
-# 25. Responsive Design
-
-Responsive design means a website adapts to different screen sizes.
-
-```text
-Desktop
-Tablet
-Mobile
-```
-
-Example:
+### Border examples
 
 ```css
-.container {
-  width: 1200px;
-  max-width: 100%;
-  margin: auto;
-  padding: 20px;
+.box {
+    border: 2px solid black;
+    border-radius: 10px;
+}
+
+.top-border {
+    border-top: 3px solid red;
+}
+
+.circle {
+    width: 100px;
+    aspect-ratio: 1;
+    border-radius: 50%;
 }
 ```
 
----
-
-# 26. Media Queries
-
-Media queries apply styles based on conditions such as viewport width.
+### Text shadow
 
 ```css
-@media (max-width: 768px) {
-
-  .container {
-    padding: 10px;
-  }
-
+h1 {
+    text-shadow: 2px 2px 4px rgb(0 0 0 / 25%);
 }
 ```
 
-Full example:
+Use an HTML image with meaningful alternative text when an image conveys important information. Decorative background images should not carry essential information.
 
-```html
-<!DOCTYPE html>
-<html lang="en">
-<head>
-  <meta charset="UTF-8">
+# 12. Pseudo-Classes and Pseudo-Elements
 
-  <meta
-    name="viewport"
-    content="width=device-width, initial-scale=1.0"
-  >
+## 12.1 Pseudo-classes
 
-  <title>Responsive CSS</title>
-
-  <style>
-
-    .container {
-      display: flex;
-      gap: 20px;
-    }
-
-    .card {
-      flex: 1;
-      padding: 40px;
-      background: #e5e7eb;
-    }
-
-    @media (max-width: 768px) {
-
-      .container {
-        flex-direction: column;
-      }
-
-    }
-
-  </style>
-</head>
-
-<body>
-
-  <div class="container">
-
-    <div class="card">Card 1</div>
-    <div class="card">Card 2</div>
-    <div class="card">Card 3</div>
-
-  </div>
-
-</body>
-</html>
-```
-
----
-
-# 27. Transitions
-
-Transitions make property changes smoother.
+Pseudo-classes select elements based on their state or position.
 
 ```css
-button {
-  background: black;
-  color: white;
-
-  transition:
-    background-color 0.3s ease,
-    transform 0.3s ease;
-}
-
 button:hover {
-  background: blue;
-  transform: translateY(-2px);
+    background-color: blue;
+}
+
+button:active {
+    transform: translateY(1px);
+}
+
+input:focus {
+    border-color: blue;
+}
+
+input:disabled {
+    opacity: 0.5;
+}
+
+li:first-child {
+    color: red;
+}
+
+li:last-child {
+    color: blue;
+}
+
+li:nth-child(even) {
+    background-color: #eee;
 }
 ```
 
----
+## 12.2 Pseudo-elements
 
-# 28. Transforms
-
-Common transforms:
+Pseudo-elements style specific parts of elements or generate decorative content.
 
 ```css
-translate()
-translateX()
-translateY()
-scale()
-rotate()
-skew()
+.title::before {
+    content: "★ ";
+    color: gold;
+}
+
+.title::after {
+    content: " ✓";
+    color: green;
+}
+
+::selection {
+    color: white;
+    background-color: blue;
+}
 ```
 
-Example:
+Important pseudo-elements:
+
+- `::before`
+- `::after`
+- `::first-letter`
+- `::first-line`
+- `::selection`
+- `::placeholder`
+
+Do not use generated content as the only source of essential information.
+
+# 13. Positioning and Stacking
+
+CSS positioning controls where an element appears.
 
 ```css
-.box:hover {
-  transform: scale(1.1);
+.static {
+    position: static;
+}
+
+.relative {
+    position: relative;
+    top: 10px;
+    left: 10px;
+}
+
+.absolute {
+    position: absolute;
+    top: 0;
+    right: 0;
+}
+
+.fixed {
+    position: fixed;
+    right: 20px;
+    bottom: 20px;
+}
+
+.sticky {
+    position: sticky;
+    top: 0;
 }
 ```
 
-Multiple transforms:
+### Explanation
+
+| Position | Behavior |
+|---|---|
+| static | Normal document flow |
+| relative | Positioned relative to its normal position |
+| absolute | Removed from normal flow and positioned against its containing block |
+| fixed | Usually positioned relative to the viewport |
+| sticky | Switches between normal positioning and sticking within its scroll container |
+
+### Example: Absolute positioning
+
+```html
+<div class="container">
+    <span class="badge">NEW</span>
+    <h2>Product</h2>
+</div>
+```
 
 ```css
-.box:hover {
-  transform:
-    translateY(-10px)
-    rotate(5deg)
-    scale(1.05);
+.container {
+    position: relative;
+    padding: 40px;
+    background-color: #eee;
+}
+
+.badge {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    padding: 5px 10px;
+    color: white;
+    background-color: red;
 }
 ```
 
----
-
-# 29. Animations
-
-CSS animations use `@keyframes`.
+### Z-index
 
 ```css
-@keyframes move {
-
-  from {
-    transform: translateX(0);
-  }
-
-  to {
-    transform: translateX(200px);
-  }
-
+.back {
+    position: absolute;
+    z-index: 1;
 }
 
-.box {
-  animation: move 2s ease-in-out infinite alternate;
+.front {
+    position: absolute;
+    z-index: 2;
 }
 ```
 
-## Full Example
+A higher `z-index` controls stacking order within its stacking context. Stacking contexts can prevent a child element from appearing above elements outside its context.
+
+# 14. Flexbox
+
+Flexbox is a one-dimensional layout system used to arrange elements in a row or column.
+
+### Complete Flexbox example
+
+**index.html**
 
 ```html
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-
-  <title>CSS Animation</title>
-
-  <style>
-
-    .box {
-      width: 100px;
-      height: 100px;
-
-      background: blue;
-
-      animation:
-        move 2s ease-in-out infinite alternate;
-    }
-
-    @keyframes move {
-
-      from {
-        transform: translateX(0);
-      }
-
-      to {
-        transform: translateX(300px);
-      }
-
-    }
-
-  </style>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Flexbox Website</title>
+    <link rel="stylesheet" href="style.css">
 </head>
-
 <body>
 
-  <div class="box"></div>
+    <header class="navbar">
+        <h1>My Website</h1>
+
+        <nav>
+            <ul>
+                <li><a href="#home">Home</a></li>
+                <li><a href="#about">About</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main class="cards">
+        <article class="card">
+            <h2>HTML</h2>
+            <p>Website structure.</p>
+        </article>
+
+        <article class="card">
+            <h2>CSS</h2>
+            <p>Website styling.</p>
+        </article>
+
+        <article class="card">
+            <h2>JavaScript</h2>
+            <p>Website behavior.</p>
+        </article>
+    </main>
 
 </body>
 </html>
 ```
 
----
-
-# 30. Gradients
-
-## Linear Gradient
+**style.css**
 
 ```css
-.hero {
-  background:
-    linear-gradient(
-      135deg,
-      #2563eb,
-      #7c3aed
-    );
-}
-```
-
-## Radial Gradient
-
-```css
-.hero {
-  background:
-    radial-gradient(
-      circle,
-      #2563eb,
-      #111827
-    );
-}
-```
-
----
-
-# 31. Shadows
-
-## Box Shadow
-
-```css
-.card {
-  box-shadow:
-    0 10px 30px
-    rgba(0, 0, 0, 0.15);
-}
-```
-
-## Text Shadow
-
-```css
-h1 {
-  text-shadow:
-    2px 2px 5px
-    rgba(0, 0, 0, 0.3);
-}
-```
-
----
-
-# 32. Opacity
-
-```css
-.box {
-  opacity: 0.5;
-}
-```
-
-Range:
-
-```text
-0   = completely transparent
-1   = completely visible
-```
-
----
-
-# 33. CSS Functions
-
-CSS provides useful functions:
-
-```css
-var()
-calc()
-min()
-max()
-clamp()
-rgb()
-hsl()
-url()
-```
-
-Example:
-
-```css
-.box {
-  width: calc(100% - 40px);
-}
-```
-
----
-
-# 34. calc()
-
-`calc()` performs calculations.
-
-```css
-.container {
-  width: calc(100% - 40px);
-}
-```
-
-Example:
-
-```css
-.sidebar {
-  width: 300px;
-}
-
-.main {
-  width: calc(100% - 300px);
-}
-```
-
----
-
-# 35. min(), max(), clamp()
-
-## min()
-
-```css
-.box {
-  width: min(90%, 1200px);
-}
-```
-
-## max()
-
-```css
-.box {
-  width: max(300px, 50%);
-}
-```
-
-## clamp()
-
-`clamp(minimum, preferred, maximum)`
-
-```css
-h1 {
-  font-size: clamp(
-    2rem,
-    5vw,
-    5rem
-  );
-}
-```
-
-This is very useful for responsive typography.
-
----
-
-# 36. CSS Nesting
-
-Modern CSS supports nesting.
-
-```css
-.card {
-  padding: 20px;
-
-  & h2 {
-    margin-bottom: 10px;
-  }
-
-  &:hover {
-    transform: translateY(-5px);
-  }
-}
-```
-
-This can make related styles easier to organize.
-
-> Browser support should be considered when supporting older environments.
-
----
-
-# 37. CSS Logical Properties
-
-Logical properties are useful for internationalization and different writing directions.
-
-Instead of:
-
-```css
-margin-left: 20px;
-```
-
-you can use:
-
-```css
-margin-inline-start: 20px;
-```
-
-Other examples:
-
-```css
-padding-inline
-padding-block
-margin-inline
-margin-block
-border-inline
-border-block
-inset-inline
-inset-block
-```
-
-Example:
-
-```css
-.card {
-  padding-inline: 20px;
-  padding-block: 30px;
-}
-```
-
----
-
-# 38. Object Fit
-
-Useful for images and videos.
-
-```css
-img {
-  width: 300px;
-  height: 200px;
-
-  object-fit: cover;
-}
-```
-
-Common values:
-
-```text
-fill
-contain
-cover
-none
-scale-down
-```
-
-Example:
-
-```css
-.product-image {
-  width: 100%;
-  height: 250px;
-
-  object-fit: cover;
-}
-```
-
----
-
-# 39. Filters
-
-CSS filters can modify visual appearance.
-
-```css
-img {
-  filter: grayscale(100%);
-}
-```
-
-Other filters:
-
-```css
-blur()
-brightness()
-contrast()
-grayscale()
-hue-rotate()
-invert()
-opacity()
-saturate()
-sepia()
-```
-
-Example:
-
-```css
-.image:hover {
-  filter: brightness(1.1) saturate(1.2);
-}
-```
-
----
-
-# 40. Custom Fonts
-
-You can load custom font files using `@font-face`.
-
-```css
-@font-face {
-  font-family: "MyFont";
-
-  src: url("./fonts/my-font.woff2")
-    format("woff2");
-
-  font-weight: 400;
-  font-style: normal;
+* {
+    box-sizing: border-box;
 }
 
 body {
-  font-family: "MyFont", sans-serif;
+    margin: 0;
+    padding: 20px;
+    font-family: Arial, sans-serif;
+    background-color: #f1f5f9;
+}
+
+.navbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 20px;
+    padding: 20px;
+    background-color: white;
+}
+
+.navbar ul {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 20px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.navbar a {
+    text-decoration: none;
+    color: #333;
+}
+
+.cards {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 20px;
+    margin-top: 30px;
+}
+
+.card {
+    flex: 1 1 200px;
+    padding: 30px;
+    background-color: white;
+    border-radius: 10px;
+}
+
+@media (max-width: 600px) {
+    .navbar {
+        align-items: flex-start;
+        flex-direction: column;
+    }
 }
 ```
 
----
+### Flexbox properties
 
-# 41. CSS @import
+Container properties:
 
-CSS can import another stylesheet.
+| Property | Meaning |
+|---|---|
+| display | Activates Flexbox |
+| flex-direction | Row or column |
+| justify-content | Main-axis alignment |
+| align-items | Cross-axis alignment |
+| align-content | Aligns multiple flex lines |
+| flex-wrap | Allows wrapping |
+| gap | Space between items |
 
-```css
-@import url("reset.css");
-@import url("components.css");
+Item properties:
+
+| Property | Meaning |
+|---|---|
+| flex-grow | Ability to grow |
+| flex-shrink | Ability to shrink |
+| flex-basis | Initial main size |
+| flex | Shorthand for grow, shrink, and basis |
+| align-self | Individual cross-axis alignment |
+| order | Visual ordering |
+
+# 15. CSS Grid
+
+CSS Grid is a two-dimensional layout system. It controls rows and columns.
+
+### Complete Grid example
+
+**index.html**
+
+```html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CSS Grid</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <main class="grid-container">
+        <article class="item">Item 1</article>
+        <article class="item">Item 2</article>
+        <article class="item">Item 3</article>
+        <article class="item">Item 4</article>
+        <article class="item">Item 5</article>
+        <article class="item">Item 6</article>
+    </main>
+
+</body>
+</html>
 ```
 
-For many production applications, however, your build system's CSS processing approach is usually preferable to relying heavily on runtime stylesheet imports.
+**style.css**
 
----
+```css
+* {
+    box-sizing: border-box;
+}
 
-# 42. CSS Layers
+body {
+    margin: 0;
+    padding: 30px;
+    font-family: Arial, sans-serif;
+    background-color: #f8fafc;
+}
 
-CSS Cascade Layers help organize cascade priority.
+.grid-container {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+}
+
+.item {
+    display: grid;
+    place-items: center;
+    min-height: 150px;
+    color: white;
+    background-color: #2563eb;
+    border-radius: 10px;
+}
+
+@media (max-width: 768px) {
+    .grid-container {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 480px) {
+    .grid-container {
+        grid-template-columns: 1fr;
+    }
+}
+```
+
+### Important Grid properties
+
+```css
+.container {
+    display: grid;
+
+    grid-template-columns: 1fr 2fr 1fr;
+    grid-template-rows: auto 1fr;
+
+    gap: 20px;
+    justify-items: stretch;
+    align-items: stretch;
+}
+```
+
+Common features:
+
+- `grid-template-columns`
+- `grid-template-rows`
+- `grid-column`
+- `grid-row`
+- `grid-template-areas`
+- `grid-auto-flow`
+- `grid-auto-rows`
+- `grid-auto-columns`
+- `gap`
+- `repeat()`
+- `minmax()`
+- `fr`
+
+### Responsive Grid
+
+```css
+.grid-container {
+    display: grid;
+    grid-template-columns: repeat(
+        auto-fit,
+        minmax(min(100%, 250px), 1fr)
+    );
+    gap: 20px;
+}
+```
+
+This automatically adjusts the number of columns based on available width.
+
+# 16. Responsive Web Design
+
+Responsive design allows a website to work across different screen sizes.
+
+### Mobile-first example
+
+**index.html**
+
+```html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Responsive Website</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <main class="container">
+        <article class="card">
+            <h2>Card One</h2>
+            <p>Responsive content.</p>
+        </article>
+
+        <article class="card">
+            <h2>Card Two</h2>
+            <p>Responsive content.</p>
+        </article>
+
+        <article class="card">
+            <h2>Card Three</h2>
+            <p>Responsive content.</p>
+        </article>
+    </main>
+
+</body>
+</html>
+```
+
+**style.css**
+
+```css
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    padding: 20px;
+    font-family: Arial, sans-serif;
+}
+
+.container {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 20px;
+}
+
+.card {
+    padding: 30px;
+    background-color: #e2e8f0;
+    border-radius: 10px;
+}
+
+/* Tablet */
+@media (min-width: 600px) {
+    .container {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+/* Desktop */
+@media (min-width: 1024px) {
+    .container {
+        grid-template-columns: repeat(3, 1fr);
+    }
+}
+```
+
+### Media query syntax
+
+```css
+@media (max-width: 768px) {
+    body {
+        background-color: lightblue;
+    }
+}
+
+@media (min-width: 1024px) {
+    body {
+        background-color: white;
+    }
+}
+```
+
+Other useful media features include:
+
+```css
+@media (orientation: landscape) {
+    /* Landscape styles */
+}
+
+@media (prefers-reduced-motion: reduce) {
+    /* Reduced-motion styles */
+}
+```
+
+Choose breakpoints based on when your content needs to change, not only based on specific device models.
+
+# 17. Container Queries
+
+Container queries allow components to respond to the size of their parent container rather than the entire viewport.
+
+```html
+<div class="dashboard">
+    <article class="profile-card">
+        <h2>John Smith</h2>
+        <p>Frontend Developer</p>
+    </article>
+</div>
+```
+
+```css
+.dashboard {
+    container-type: inline-size;
+    container-name: dashboard;
+    width: 100%;
+}
+
+.profile-card {
+    display: grid;
+    gap: 10px;
+    padding: 20px;
+    background-color: #eff6ff;
+}
+
+@container dashboard (min-width: 500px) {
+    .profile-card {
+        grid-template-columns: 1fr 2fr;
+    }
+}
+```
+
+Use container queries to create reusable components that adapt to different layouts.
+
+# 18. Forms and Focus States
+
+CSS can improve form readability and user experience.
+
+**index.html**
+
+```html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contact Form</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <main class="form-card">
+        <h1>Contact Us</h1>
+
+        <form action="#" method="get">
+
+            <label for="name">Name</label>
+            <input id="name" name="name" type="text" required>
+
+            <label for="email">Email</label>
+            <input id="email" name="email" type="email" required>
+
+            <label for="message">Message</label>
+            <textarea id="message" name="message" rows="5" required></textarea>
+
+            <button type="submit">Submit</button>
+
+        </form>
+    </main>
+
+</body>
+</html>
+```
+
+**style.css**
+
+```css
+body {
+    margin: 0;
+    min-height: 100vh;
+    display: grid;
+    place-items: center;
+    padding: 20px;
+    font-family: Arial, sans-serif;
+    background-color: #f1f5f9;
+}
+
+.form-card {
+    width: min(100%, 450px);
+    padding: 30px;
+    background-color: white;
+    border-radius: 12px;
+}
+
+form {
+    display: grid;
+    gap: 12px;
+}
+
+input,
+textarea {
+    width: 100%;
+    padding: 12px;
+    font: inherit;
+    border: 1px solid #94a3b8;
+    border-radius: 6px;
+}
+
+input:focus-visible,
+textarea:focus-visible,
+button:focus-visible {
+    outline: 3px solid #60a5fa;
+    outline-offset: 2px;
+}
+
+button {
+    padding: 12px;
+    color: white;
+    font: inherit;
+    background-color: #2563eb;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+}
+```
+
+HTML provides built-in form validation, but real applications must also validate and process submitted data securely on the server.
+
+# 19. Transitions and Transforms
+
+Transitions create smooth changes between property values.
+
+```html
+<button class="button" type="button">
+    Hover Me
+</button>
+```
+
+```css
+.button {
+    padding: 15px 25px;
+    color: white;
+    background-color: #2563eb;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+
+    transition:
+        background-color 200ms ease,
+        transform 200ms ease;
+}
+
+.button:hover {
+    background-color: #1d4ed8;
+    transform: translateY(-3px);
+}
+
+.button:active {
+    transform: translateY(0);
+}
+```
+
+### Transform functions
+
+```css
+.rotate {
+    transform: rotate(45deg);
+}
+
+.scale {
+    transform: scale(1.2);
+}
+
+.move {
+    transform: translateX(50px);
+}
+
+.skew {
+    transform: skew(10deg);
+}
+```
+
+Common properties:
+
+- `transition-property`
+- `transition-duration`
+- `transition-delay`
+- `transition-timing-function`
+- `transform`
+
+# 20. CSS Animations
+
+Animations allow elements to change styles through multiple keyframe stages.
+
+```html
+<div class="loading-circle"></div>
+```
+
+```css
+.loading-circle {
+    width: 50px;
+    height: 50px;
+    background-color: blue;
+    border-radius: 50%;
+
+    animation: pulse 1s infinite alternate;
+}
+
+@keyframes pulse {
+    from {
+        opacity: 0.3;
+        transform: scale(0.7);
+    }
+
+    to {
+        opacity: 1;
+        transform: scale(1.2);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .loading-circle {
+        animation: none;
+    }
+}
+```
+
+### Animation properties
+
+| Property | Meaning |
+|---|---|
+| animation-name | Keyframes name |
+| animation-duration | Animation duration |
+| animation-delay | Start delay |
+| animation-iteration-count | Repetition count |
+| animation-direction | Playback direction |
+| animation-fill-mode | Behavior before and after |
+| animation-timing-function | Animation speed pattern |
+
+Use animations carefully and respect reduced-motion preferences.
+
+# 21. CSS Custom Properties
+
+CSS custom properties are reusable values, often called CSS variables.
+
+```css
+:root {
+    --primary-color: #2563eb;
+    --secondary-color: #64748b;
+    --background-color: #f8fafc;
+    --border-radius: 10px;
+    --spacing: 20px;
+}
+
+.card {
+    padding: var(--spacing);
+    background-color: white;
+    border-radius: var(--border-radius);
+}
+
+.button {
+    color: white;
+    background-color: var(--primary-color);
+}
+```
+
+### Theme example
+
+```css
+:root {
+    --text-color: #0f172a;
+    --surface-color: #ffffff;
+}
+
+[data-theme="dark"] {
+    --text-color: #ffffff;
+    --surface-color: #0f172a;
+}
+
+body {
+    color: var(--text-color);
+    background-color: var(--surface-color);
+}
+```
+
+Custom properties improve consistency and make theme changes easier.
+
+# 22. Useful CSS Functions
+
+### calc()
+
+Performs calculations.
+
+```css
+.container {
+    width: calc(100% - 40px);
+}
+```
+
+### min()
+
+Uses the smallest provided value.
+
+```css
+.container {
+    width: min(90%, 1200px);
+}
+```
+
+### max()
+
+Uses the largest provided value.
+
+```css
+.container {
+    width: max(80%, 500px);
+}
+```
+
+### clamp()
+
+Controls a value with minimum, preferred, and maximum values.
+
+```css
+h1 {
+    font-size: clamp(24px, 5vw, 60px);
+}
+```
+
+### minmax()
+
+Defines a minimum and maximum Grid track size.
+
+```css
+.grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(200px, 1fr));
+}
+```
+
+# 23. Advanced Selectors
+
+### :is()
+
+Groups selectors.
+
+```css
+:is(header, main, footer) h2 {
+    color: blue;
+}
+```
+
+### :where()
+
+Groups selectors with zero specificity from its arguments.
+
+```css
+:where(article, section) p {
+    line-height: 1.7;
+}
+```
+
+### :not()
+
+Selects elements that do not match a selector.
+
+```css
+button:not([disabled]) {
+    cursor: pointer;
+}
+```
+
+### :has()
+
+Selects an element based on matching related elements.
+
+```css
+.card:has(img) {
+    padding-top: 0;
+}
+```
+
+### :nth-child()
+
+Selects elements based on their position.
+
+```css
+li:nth-child(2) {
+    color: red;
+}
+
+li:nth-child(odd) {
+    background-color: #eee;
+}
+```
+
+Check browser support when using newer selectors in projects that require older browsers.
+
+# 24. Cascade Layers and Feature Queries
+
+### Cascade layers
+
+Use `@layer` to organize CSS into ordered groups.
 
 ```css
 @layer reset, base, components, utilities;
 
 @layer reset {
-
-  * {
-    box-sizing: border-box;
-  }
-
+    *,
+    *::before,
+    *::after {
+        box-sizing: border-box;
+    }
 }
 
 @layer base {
-
-  body {
-    margin: 0;
-  }
-
+    body {
+        margin: 0;
+        font-family: Arial, sans-serif;
+    }
 }
 
 @layer components {
-
-  .card {
-    padding: 20px;
-  }
-
+    .button {
+        padding: 12px 20px;
+        border-radius: 8px;
+    }
 }
 
 @layer utilities {
-
-  .hidden {
-    display: none;
-  }
-
+    .text-center {
+        text-align: center;
+    }
 }
 ```
 
-This is useful for larger CSS projects.
+For normal declarations, later named layers have higher priority than earlier named layers. Unlayered normal author declarations take priority over layered normal author declarations.
 
----
+### @supports
 
-# 43. Container Queries
-
-Container queries allow a component to respond to the size of its container rather than only the viewport.
-
-Example:
+Feature queries apply CSS when a browser supports a feature.
 
 ```css
-.card-container {
-  container-type: inline-size;
-}
-
 .card {
-  display: block;
+    padding: 20px;
 }
 
-@container (min-width: 600px) {
-
-  .card {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-  }
-
+@supports (backdrop-filter: blur(10px)) {
+    .glass-card {
+        background-color: rgb(255 255 255 / 70%);
+        backdrop-filter: blur(10px);
+    }
 }
 ```
 
-## Khmer
+# 25. CSS Nesting
 
-Media Query មើលទៅលើ **viewport**។
-
-Container Query មើលទៅលើ **container របស់ component**។
-
-នេះមានប្រយោជន៍សម្រាប់ reusable components។
-
----
-
-# 44. Dark Mode
-
-CSS can respond to the user's preferred color scheme.
+Modern CSS supports nesting related rules inside a parent rule.
 
 ```css
-@media (prefers-color-scheme: dark) {
+.card {
+    padding: 20px;
+    border: 1px solid #ddd;
 
-  body {
-    background: #111827;
-    color: white;
-  }
+    & h2 {
+        color: blue;
+    }
 
+    &:hover {
+        border-color: green;
+    }
+
+    & .card-link {
+        font-weight: bold;
+    }
 }
 ```
 
-## Full Example
+Nesting helps keep related styles together. Avoid excessive nesting and check browser compatibility when supporting older browsers.
+
+# 26. BEM and CSS Architecture
+
+BEM stands for:
+
+- Block.
+- Element.
+- Modifier.
+
+It is a naming convention used to organize CSS.
+
+Example HTML:
 
 ```html
-<!DOCTYPE html>
-<html lang="en">
-<head>
-  <meta charset="UTF-8">
+<article class="card card--featured">
+    <h2 class="card__title">
+        My Product
+    </h2>
 
-  <meta
-    name="viewport"
-    content="width=device-width, initial-scale=1.0"
-  >
-
-  <title>Dark Mode</title>
-
-  <style>
-
-    :root {
-      color-scheme: light dark;
-    }
-
-    body {
-      margin: 0;
-      padding: 40px;
-
-      font-family: Arial, sans-serif;
-    }
-
-    .card {
-      padding: 30px;
-      border: 1px solid;
-      border-radius: 12px;
-    }
-
-    @media (prefers-color-scheme: dark) {
-
-      body {
-        background: #111827;
-        color: #f9fafb;
-      }
-
-    }
-
-  </style>
-</head>
-
-<body>
-
-  <div class="card">
-
-    <h1>Dark Mode</h1>
-
-    <p>
-      This page responds to the user's preferred color scheme.
+    <p class="card__description">
+        Product description.
     </p>
 
-  </div>
-
-</body>
-</html>
+    <a class="card__link" href="#product">
+        Learn More
+    </a>
+</article>
 ```
 
----
-
-# 45. Accessibility
-
-Good CSS should support accessibility.
-
-## Do not remove focus without replacement
-
-Bad:
+Example CSS:
 
 ```css
-button:focus {
-  outline: none;
+.card {
+    padding: 20px;
+    background-color: white;
+    border: 1px solid #ddd;
+    border-radius: 10px;
+}
+
+.card__title {
+    color: #2563eb;
+}
+
+.card__description {
+    color: #64748b;
+}
+
+.card__link {
+    color: blue;
+}
+
+.card--featured {
+    border-color: blue;
 }
 ```
 
-Better:
+### Naming structure
 
-```css
-button:focus-visible {
-  outline: 3px solid blue;
-  outline-offset: 3px;
-}
-```
+| Type | Example |
+|---|---|
+| Block | `.card` |
+| Element | `.card__title` |
+| Modifier | `.card--featured` |
 
-## Respect reduced motion
-
-```css
-@media (prefers-reduced-motion: reduce) {
-
-  *,
-  *::before,
-  *::after {
-    animation-duration: 0.01ms !important;
-    animation-iteration-count: 1 !important;
-    transition-duration: 0.01ms !important;
-    scroll-behavior: auto !important;
-  }
-
-}
-```
-
-## Khmer
-
-Accessibility មានន័យថា website អាចប្រើបានសម្រាប់មនុស្សដែលមានតម្រូវការផ្សេងៗគ្នា។
-
-គួរយកចិត្តទុកដាក់លើ៖
-
-* Keyboard navigation
-* Focus states
-* Color contrast
-* Font size
-* Reduced motion
-* Readability
-
----
-
-# 46. CSS Architecture
-
-Large projects need organization.
-
-Example:
+### Suggested folder structure
 
 ```text
-project/
+my-project/
 │
 ├── index.html
 │
@@ -2269,1970 +1840,639 @@ project/
 │   ├── variables.css
 │   ├── base.css
 │   ├── layout.css
-│   ├── components.css
-│   ├── utilities.css
-│   └── main.css
+│   └── components.css
 │
 └── images/
 ```
 
-Another approach:
+Use a structure that fits your project's actual size. A single organized stylesheet is often enough for a small application.
+
+# 27. CSS Accessibility
+
+Accessibility helps people use your website with different devices, input methods, and visual preferences.
+
+Important rules:
+
+1. Keep text readable.
+2. Maintain sufficient text contrast.
+3. Keep visible keyboard focus indicators.
+4. Do not use color as the only way to communicate information.
+5. Respect reduced-motion preferences.
+6. Support browser zoom and text resizing.
+7. Keep visual order consistent with document reading order.
+
+### Keyboard focus
+
+```css
+:focus-visible {
+    outline: 3px solid #2563eb;
+    outline-offset: 3px;
+}
+```
+
+### Reduced motion
+
+```css
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+    }
+}
+```
+
+CSS alone cannot make inaccessible HTML fully accessible. Semantic HTML and correct labels are also important.
+
+# 28. CSS Performance and Best Practices
+
+Professional CSS should be readable, maintainable, and efficient.
+
+Best practices:
+
+- Prefer external stylesheets.
+- Avoid unnecessary `!important`.
+- Avoid excessive selector specificity.
+- Use Flexbox and Grid for layouts.
+- Reuse custom properties.
+- Avoid unnecessary animations.
+- Optimize image and font files.
+- Remove unused CSS carefully.
+- Test on multiple screen sizes.
+- Check browser compatibility.
+- Use consistent class naming.
+- Keep your CSS organized.
+
+Prefer animating `transform` and `opacity` for many common animations because they often avoid expensive layout recalculations.
+
+# 29. Debugging CSS
+
+When CSS does not work, investigate the following:
+
+1. Is the CSS file connected correctly?
+2. Is the selector correct?
+3. Is the syntax valid?
+4. Is another rule overriding the property?
+5. Is the parent element affecting the layout?
+6. Is an active media query changing the styles?
+7. Are image and font paths correct?
+
+### Temporary debugging example
+
+```css
+* {
+    outline: 1px solid red;
+}
+```
+
+Use this temporarily to see element boundaries. Remove it after debugging.
+
+### Browser Developer Tools
+
+Use Chrome DevTools or another browser's Developer Tools to:
+
+- Inspect HTML elements.
+- View applied CSS rules.
+- See computed styles.
+- Check the box model.
+- Test different declarations.
+- Inspect responsive layouts.
+- Find layout and overflow problems.
+
+# 30. Complete Responsive Project
+
+Build a complete responsive portfolio website using the concepts in this course.
+
+### Project folder
 
 ```text
-css/
-├── base/
-├── components/
-├── layout/
-├── pages/
-└── utilities/
-```
-
-## Khmer
-
-Project ធំៗគួររៀបចំ CSS ជាផ្នែកៗ ដើម្បីងាយ:
-
-* អាន
-* Debug
-* Maintain
-* Reuse
-* Scale
-
----
-
-# 47. Performance
-
-Good CSS can improve website performance.
-
-### Avoid unnecessary CSS
-
-Bad:
-
-```css
-div p span a {
-  color: red;
-}
-```
-
-Prefer simple class selectors:
-
-```css
-.nav-link {
-  color: red;
-}
-```
-
-### Avoid excessive animations
-
-Use animations carefully, especially on mobile devices.
-
-### Prefer transform for movement
-
-Instead of frequently animating:
-
-```css
-left: 100px;
-```
-
-prefer:
-
-```css
-transform: translateX(100px);
-```
-
-when appropriate.
-
----
-
-# 48. Best Practices
-
-## 1. Use meaningful class names
-
-Good:
-
-```css
-.product-card {}
-```
-
-Bad:
-
-```css
-.box1 {}
-```
-
----
-
-## 2. Use CSS variables
-
-```css
-:root {
-  --primary-color: #2563eb;
-  --text-color: #111827;
-}
-```
-
----
-
-## 3. Use `box-sizing`
-
-```css
-*,
-*::before,
-*::after {
-  box-sizing: border-box;
-}
-```
-
----
-
-## 4. Avoid unnecessary `!important`
-
-```css
-/* Avoid */
-color: red !important;
-```
-
----
-
-## 5. Make layouts responsive
-
-Use:
-
-```css
-flex
-grid
-%
-rem
-vw
-vh
-clamp()
-media queries
-container queries
-```
-
----
-
-## 6. Keep CSS readable
-
-Good:
-
-```css
-.card {
-  padding: 20px;
-  border-radius: 12px;
-  background: white;
-}
-```
-
-Avoid putting many unrelated rules into one line.
-
----
-
-# 49. Beginner Project
-
-# 👤 Personal Profile Card
-
-## Project Structure
-
-```text
-profile-card/
+css-portfolio/
 │
 ├── index.html
 └── style.css
 ```
 
-## index.html
+## 30.1 HTML
+
+**index.html**
 
 ```html
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
-
-  <meta charset="UTF-8">
-
-  <meta
-    name="viewport"
-    content="width=device-width, initial-scale=1.0"
-  >
-
-  <title>Profile Card</title>
-
-  <link rel="stylesheet" href="style.css">
-
-</head>
-
-<body>
-
-  <main class="page">
-
-    <section class="profile-card">
-
-      <div class="avatar">
-        H
-      </div>
-
-      <h1>Heng</h1>
-
-      <p class="role">
-        Web Developer
-      </p>
-
-      <p class="description">
-        I am learning HTML, CSS, JavaScript
-        and modern web development.
-      </p>
-
-      <div class="actions">
-
-        <a href="#" class="button">
-          Contact
-        </a>
-
-        <a href="#" class="button secondary">
-          GitHub
-        </a>
-
-      </div>
-
-    </section>
-
-  </main>
-
-</body>
-
-</html>
-```
-
-## style.css
-
-```css
-*,
-*::before,
-*::after {
-  box-sizing: border-box;
-}
-
-body {
-  margin: 0;
-
-  font-family:
-    Arial,
-    sans-serif;
-
-  background: #f3f4f6;
-  color: #111827;
-}
-
-.page {
-  min-height: 100vh;
-
-  display: flex;
-
-  justify-content: center;
-  align-items: center;
-
-  padding: 20px;
-}
-
-.profile-card {
-  width: 100%;
-  max-width: 400px;
-
-  padding: 30px;
-
-  text-align: center;
-
-  background: white;
-
-  border-radius: 16px;
-
-  box-shadow:
-    0 10px 30px
-    rgba(0, 0, 0, 0.1);
-}
-
-.avatar {
-  width: 90px;
-  height: 90px;
-
-  margin: 0 auto 20px;
-
-  display: flex;
-
-  justify-content: center;
-  align-items: center;
-
-  border-radius: 50%;
-
-  background: #2563eb;
-  color: white;
-
-  font-size: 32px;
-  font-weight: bold;
-}
-
-.role {
-  color: #2563eb;
-  font-weight: 600;
-}
-
-.description {
-  line-height: 1.6;
-  color: #4b5563;
-}
-
-.actions {
-  display: flex;
-
-  justify-content: center;
-
-  gap: 12px;
-
-  margin-top: 24px;
-}
-
-.button {
-  padding: 12px 18px;
-
-  border-radius: 8px;
-
-  background: #2563eb;
-
-  color: white;
-
-  text-decoration: none;
-
-  transition:
-    transform 0.2s ease,
-    opacity 0.2s ease;
-}
-
-.button:hover {
-  transform: translateY(-2px);
-  opacity: 0.9;
-}
-
-.button.secondary {
-  background: #111827;
-}
-```
-
----
-
-# 50. Intermediate Project
-
-# 🛍️ Responsive Product Page
-
-## Project Structure
-
-```text
-product-page/
-│
-├── index.html
-└── style.css
-```
-
-## index.html
-
-```html
-<!DOCTYPE html>
-<html lang="en">
-
-<head>
-
-  <meta charset="UTF-8">
-
-  <meta
-    name="viewport"
-    content="width=device-width, initial-scale=1.0"
-  >
-
-  <title>Product Page</title>
-
-  <link rel="stylesheet" href="style.css">
-
-</head>
-
-<body>
-
-  <header class="navbar">
-
-    <h1 class="logo">
-      Shop
-    </h1>
-
-    <nav>
-      <a href="#">Home</a>
-      <a href="#">Products</a>
-      <a href="#">Contact</a>
-    </nav>
-
-  </header>
-
-  <main>
-
-    <section class="product">
-
-      <div class="product-image">
-
-        <img
-          src="https://picsum.photos/700/700"
-          alt="Product"
-        >
-
-      </div>
-
-      <div class="product-info">
-
-        <p class="category">
-          Electronics
-        </p>
-
-        <h2>
-          Modern Headphones
-        </h2>
-
-        <p class="description">
-          High-quality wireless headphones
-          designed for everyday use.
-        </p>
-
-        <p class="price">
-          $99.00
-        </p>
-
-        <button class="buy-button">
-          Add to Cart
-        </button>
-
-      </div>
-
-    </section>
-
-  </main>
-
-</body>
-
-</html>
-```
-
-## style.css
-
-```css
-*,
-*::before,
-*::after {
-  box-sizing: border-box;
-}
-
-:root {
-  --primary: #2563eb;
-  --text: #111827;
-  --muted: #6b7280;
-  --background: #f9fafb;
-}
-
-body {
-  margin: 0;
-
-  font-family:
-    Arial,
-    sans-serif;
-
-  color: var(--text);
-
-  background:
-    var(--background);
-}
-
-.navbar {
-  min-height: 70px;
-
-  padding:
-    0 5%;
-
-  display: flex;
-
-  justify-content: space-between;
-  align-items: center;
-
-  background: white;
-
-  border-bottom:
-    1px solid #e5e7eb;
-}
-
-.logo {
-  margin: 0;
-}
-
-.navbar nav {
-  display: flex;
-
-  gap: 20px;
-}
-
-.navbar a {
-  color: var(--text);
-
-  text-decoration: none;
-}
-
-.product {
-  width: min(1100px, 90%);
-
-  margin: 60px auto;
-
-  display: grid;
-
-  grid-template-columns:
-    repeat(2, 1fr);
-
-  gap: 60px;
-
-  align-items: center;
-}
-
-.product-image img {
-  width: 100%;
-
-  display: block;
-
-  border-radius: 20px;
-
-  object-fit: cover;
-}
-
-.category {
-  color: var(--primary);
-
-  font-weight: 600;
-}
-
-.product-info h2 {
-  font-size:
-    clamp(2rem, 5vw, 4rem);
-
-  margin:
-    10px 0 20px;
-}
-
-.description {
-  color: var(--muted);
-
-  line-height: 1.7;
-}
-
-.price {
-  font-size: 32px;
-
-  font-weight: bold;
-
-  margin:
-    30px 0;
-}
-
-.buy-button {
-  padding:
-    14px 24px;
-
-  border: none;
-
-  border-radius: 8px;
-
-  background:
-    var(--primary);
-
-  color: white;
-
-  font-size: 16px;
-
-  cursor: pointer;
-
-  transition:
-    transform 0.2s ease;
-}
-
-.buy-button:hover {
-  transform:
-    translateY(-2px);
-}
-
-@media (max-width: 768px) {
-
-  .navbar {
-    padding: 20px;
-
-    flex-direction: column;
-
-    gap: 15px;
-  }
-
-  .product {
-    grid-template-columns: 1fr;
-
-    margin:
-      30px auto;
-  }
-
-}
-```
-
----
-
-# 51. Advanced Project
-
-# 🍽️ Responsive Restaurant Website
-
-This project combines:
-
-```text
-CSS Variables
-Flexbox
-Grid
-Responsive Design
-Media Queries
-Pseudo-classes
-Transitions
-Animations
-Typography
-Cards
-Navigation
-Hero section
-```
-
-## Project Structure
-
-```text
-restaurant/
-│
-├── index.html
-├── style.css
-└── images/
-    ├── hero.jpg
-    ├── food-1.jpg
-    ├── food-2.jpg
-    └── food-3.jpg
-```
-
-## index.html
-
-```html
-<!DOCTYPE html>
-<html lang="en">
-
-<head>
-
-  <meta charset="UTF-8">
-
-  <meta
-    name="viewport"
-    content="width=device-width, initial-scale=1.0"
-  >
-
-  <meta
-    name="description"
-    content="Modern restaurant website"
-  >
-
-  <title>Delicious Restaurant</title>
-
-  <link
-    rel="stylesheet"
-    href="style.css"
-  >
-
-</head>
-
-<body>
-
-  <header class="header">
-
-    <div class="container nav">
-
-      <a href="#" class="logo">
-        Delicious
-      </a>
-
-      <nav class="menu">
-
-        <a href="#home">Home</a>
-
-        <a href="#menu">Menu</a>
-
-        <a href="#about">About</a>
-
-        <a href="#contact">Contact</a>
-
-      </nav>
-
-      <a href="#reservation"
-         class="nav-button">
-        Reserve
-      </a>
-
-    </div>
-
-  </header>
-
-  <main>
-
-    <section
-      id="home"
-      class="hero"
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <meta
+        name="description"
+        content="A responsive personal portfolio built with HTML and CSS."
     >
 
-      <div class="container hero-content">
+    <title>My Portfolio</title>
 
-        <div>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
 
-          <p class="eyebrow">
-            Fresh • Modern • Delicious
-          </p>
+    <header class="header">
+        <a href="#home" class="logo">MyPortfolio</a>
 
-          <h1>
-            Good Food.
-            Great Moments.
-          </h1>
+        <nav class="navbar" aria-label="Main navigation">
+            <a href="#home">Home</a>
+            <a href="#about">About</a>
+            <a href="#projects">Projects</a>
+            <a href="#contact">Contact</a>
+        </nav>
+    </header>
 
-          <p>
-            Enjoy delicious food made
-            with fresh ingredients.
-          </p>
+    <main>
 
-          <div class="hero-actions">
+        <section class="hero" id="home">
 
-            <a
-              href="#menu"
-              class="button primary"
-            >
-              View Menu
+            <div class="hero-content">
+                <p class="subtitle">Frontend Developer</p>
+
+                <h1>
+                    Hello, I'm a Web Developer
+                </h1>
+
+                <p>
+                    I create responsive and user-friendly websites
+                    using modern web technologies.
+                </p>
+
+                <a href="#projects" class="button">
+                    View Projects
+                </a>
+            </div>
+
+            <div class="hero-image" aria-hidden="true">
+                <span>DEV</span>
+            </div>
+
+        </section>
+
+        <section class="section" id="about">
+            <h2>About Me</h2>
+
+            <p>
+                I enjoy learning web development and building
+                useful digital products.
+            </p>
+        </section>
+
+        <section class="section" id="projects">
+
+            <h2>My Projects</h2>
+
+            <div class="project-container">
+
+                <article class="project-card">
+                    <h3>POS System</h3>
+                    <p>
+                        A point of sale management application.
+                    </p>
+                </article>
+
+                <article class="project-card">
+                    <h3>Student Management</h3>
+                    <p>
+                        A system for managing student information.
+                    </p>
+                </article>
+
+                <article class="project-card">
+                    <h3>E-commerce</h3>
+                    <p>
+                        An online shopping website.
+                    </p>
+                </article>
+
+            </div>
+
+        </section>
+
+        <section class="section contact" id="contact">
+
+            <h2>Contact Me</h2>
+
+            <p>
+                Interested in working together?
+            </p>
+
+            <a href="mailto:hello@example.com" class="button">
+                Send Email
             </a>
 
-            <a
-              href="#reservation"
-              class="button secondary"
-            >
-              Reserve Table
-            </a>
+        </section>
 
-          </div>
+    </main>
 
-        </div>
-
-      </div>
-
-    </section>
-
-    <section
-      id="menu"
-      class="section"
-    >
-
-      <div class="container">
-
-        <div class="section-heading">
-
-          <p class="eyebrow">
-            Our Menu
-          </p>
-
-          <h2>
-            Popular Dishes
-          </h2>
-
-        </div>
-
-        <div class="food-grid">
-
-          <article class="food-card">
-
-            <img
-              src="images/food-1.jpg"
-              alt="Italian pasta"
-            >
-
-            <div class="food-content">
-
-              <h3>
-                Italian Pasta
-              </h3>
-
-              <p>
-                Fresh pasta with
-                delicious sauce.
-              </p>
-
-              <strong>
-                $12
-              </strong>
-
-            </div>
-
-          </article>
-
-          <article class="food-card">
-
-            <img
-              src="images/food-2.jpg"
-              alt="Grilled steak"
-            >
-
-            <div class="food-content">
-
-              <h3>
-                Grilled Steak
-              </h3>
-
-              <p>
-                Tender steak with
-                fresh vegetables.
-              </p>
-
-              <strong>
-                $24
-              </strong>
-
-            </div>
-
-          </article>
-
-          <article class="food-card">
-
-            <img
-              src="images/food-3.jpg"
-              alt="Fresh salad"
-            >
-
-            <div class="food-content">
-
-              <h3>
-                Fresh Salad
-              </h3>
-
-              <p>
-                Healthy salad with
-                fresh ingredients.
-              </p>
-
-              <strong>
-                $10
-              </strong>
-
-            </div>
-
-          </article>
-
-        </div>
-
-      </div>
-
-    </section>
-
-    <section
-      id="about"
-      class="about section"
-    >
-
-      <div class="container about-grid">
-
-        <div>
-
-          <p class="eyebrow">
-            About Us
-          </p>
-
-          <h2>
-            We Cook With Passion
-          </h2>
-
-          <p>
-            Our restaurant focuses on
-            fresh ingredients, quality
-            service and memorable
-            dining experiences.
-          </p>
-
-        </div>
-
-        <div class="about-box">
-
-          <strong>
-            10+
-          </strong>
-
-          <span>
-            Years of Experience
-          </span>
-
-        </div>
-
-      </div>
-
-    </section>
-
-    <section
-      id="reservation"
-      class="section reservation"
-    >
-
-      <div class="container">
-
-        <div class="reservation-card">
-
-          <p class="eyebrow">
-            Reservation
-          </p>
-
-          <h2>
-            Book Your Table
-          </h2>
-
-          <form class="reservation-form">
-
-            <label>
-              Name
-              <input
-                type="text"
-                name="name"
-                required
-              >
-            </label>
-
-            <label>
-              Email
-              <input
-                type="email"
-                name="email"
-                required
-              >
-            </label>
-
-            <label>
-              Guests
-              <input
-                type="number"
-                name="guests"
-                min="1"
-                max="20"
-                required
-              >
-            </label>
-
-            <button
-              type="submit"
-              class="button primary"
-            >
-              Reserve Table
-            </button>
-
-          </form>
-
-        </div>
-
-      </div>
-
-    </section>
-
-  </main>
-
-  <footer
-    id="contact"
-    class="footer"
-  >
-
-    <div class="container">
-
-      <p>
-        © 2026 Delicious Restaurant.
-        All rights reserved.
-      </p>
-
-    </div>
-
-  </footer>
+    <footer class="footer">
+        <p>Copyright 2026 MyPortfolio. All rights reserved.</p>
+    </footer>
 
 </body>
-
 </html>
 ```
 
-## style.css
+## 30.2 CSS
+
+**style.css**
 
 ```css
+/* =========================
+   1. CSS Variables
+========================= */
+
+:root {
+    --primary: #2563eb;
+    --primary-dark: #1d4ed8;
+    --background: #f8fafc;
+    --surface: #ffffff;
+    --text: #0f172a;
+    --muted: #64748b;
+    --radius: 12px;
+    --container: 1200px;
+}
+
+/* =========================
+   2. Reset
+========================= */
+
 *,
 *::before,
 *::after {
-  box-sizing: border-box;
-}
-
-:root {
-  --primary: #c2410c;
-  --primary-dark: #9a3412;
-
-  --text: #1f2937;
-  --muted: #6b7280;
-
-  --background: #fffaf5;
-  --surface: #ffffff;
-
-  --border: #e5e7eb;
-
-  --radius: 16px;
-
-  --container:
-    1100px;
+    box-sizing: border-box;
 }
 
 html {
-  scroll-behavior: smooth;
+    scroll-behavior: smooth;
 }
 
 body {
-  margin: 0;
-
-  font-family:
-    Arial,
-    sans-serif;
-
-  color: var(--text);
-
-  background:
-    var(--background);
-
-  line-height: 1.6;
-}
-
-img {
-  max-width: 100%;
-  height: auto;
+    margin: 0;
+    font-family: Arial, sans-serif;
+    color: var(--text);
+    background-color: var(--background);
+    line-height: 1.6;
 }
 
 a {
-  color: inherit;
+    color: var(--primary);
 }
 
-.container {
-  width:
-    min(
-      90%,
-      var(--container)
-    );
-
-  margin-inline: auto;
+:focus-visible {
+    outline: 3px solid var(--primary);
+    outline-offset: 4px;
 }
 
 /* =========================
-   HEADER
+   3. Header
 ========================= */
 
 .header {
-  position: sticky;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 20px;
 
-  top: 0;
-
-  z-index: 100;
-
-  background:
-    rgba(255, 255, 255, 0.95);
-
-  backdrop-filter:
-    blur(10px);
-
-  border-bottom:
-    1px solid var(--border);
-}
-
-.nav {
-  min-height: 70px;
-
-  display: flex;
-
-  align-items: center;
-
-  justify-content: space-between;
-
-  gap: 20px;
+    max-width: var(--container);
+    margin: auto;
+    padding: 20px;
 }
 
 .logo {
-  font-size: 24px;
-
-  font-weight: 800;
-
-  text-decoration: none;
+    color: var(--text);
+    font-size: 24px;
+    font-weight: bold;
+    text-decoration: none;
 }
 
-.menu {
-  display: flex;
-
-  gap: 24px;
+.navbar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 20px;
 }
 
-.menu a {
-  text-decoration: none;
-
-  transition:
-    color 0.2s ease;
+.navbar a {
+    color: var(--text);
+    font-weight: bold;
+    text-decoration: none;
 }
 
-.menu a:hover {
-  color:
-    var(--primary);
-}
-
-.nav-button {
-  padding:
-    10px 16px;
-
-  border-radius: 8px;
-
-  background:
-    var(--primary);
-
-  color: white;
-
-  text-decoration: none;
+.navbar a:hover {
+    color: var(--primary);
 }
 
 /* =========================
-   HERO
+   4. Hero
 ========================= */
 
 .hero {
-  min-height:
-    80vh;
+    display: grid;
+    grid-template-columns: 1.2fr 0.8fr;
+    align-items: center;
+    gap: 40px;
 
-  display: flex;
-
-  align-items: center;
-
-  background:
-    linear-gradient(
-      135deg,
-      #fff7ed,
-      #ffedd5
-    );
+    max-width: var(--container);
+    min-height: 500px;
+    margin: auto;
+    padding: 30px 20px;
 }
 
-.hero-content {
-  padding-block:
-    80px;
+.hero-content h1 {
+    font-size: clamp(32px, 5vw, 60px);
+    line-height: 1.1;
 }
 
-.eyebrow {
-  margin: 0 0 10px;
-
-  color:
-    var(--primary);
-
-  font-weight: 700;
-
-  text-transform:
-    uppercase;
-
-  letter-spacing:
-    1px;
+.subtitle {
+    color: var(--primary);
+    font-weight: bold;
 }
 
-.hero h1 {
-  max-width:
-    700px;
-
-  margin:
-    0 0 20px;
-
-  font-size:
-    clamp(
-      2.5rem,
-      8vw,
-      5rem
-    );
-
-  line-height:
-    1.05;
+.hero-content p {
+    color: var(--muted);
 }
 
-.hero p {
-  max-width:
-    600px;
-
-  color:
-    var(--muted);
-
-  font-size:
-    18px;
-}
-
-.hero-actions {
-  display: flex;
-
-  flex-wrap: wrap;
-
-  gap: 12px;
-
-  margin-top:
-    30px;
+.hero-image {
+    display: grid;
+    place-items: center;
+    min-height: 300px;
+    color: #1e40af;
+    font-size: 80px;
+    font-weight: bold;
+    background: linear-gradient(135deg, #dbeafe, #bfdbfe);
+    border-radius: 20px;
 }
 
 /* =========================
-   BUTTON
+   5. Buttons
 ========================= */
 
 .button {
-  display: inline-block;
+    display: inline-flex;
+    padding: 12px 25px;
+    color: white;
+    font-weight: bold;
+    text-decoration: none;
+    background-color: var(--primary);
+    border-radius: var(--radius);
 
-  padding:
-    13px 20px;
-
-  border-radius:
-    10px;
-
-  text-decoration:
-    none;
-
-  border:
-    1px solid transparent;
-
-  cursor: pointer;
-
-  transition:
-    transform 0.2s ease,
-    background-color 0.2s ease;
+    transition:
+        background-color 200ms ease,
+        transform 200ms ease;
 }
 
 .button:hover {
-  transform:
-    translateY(-2px);
-}
-
-.button.primary {
-  background:
-    var(--primary);
-
-  color:
-    white;
-}
-
-.button.primary:hover {
-  background:
-    var(--primary-dark);
-}
-
-.button.secondary {
-  background:
-    white;
-
-  border-color:
-    var(--border);
+    color: white;
+    background-color: var(--primary-dark);
+    transform: translateY(-3px);
 }
 
 /* =========================
-   SECTIONS
+   6. Sections
 ========================= */
 
 .section {
-  padding-block:
-    90px;
+    max-width: var(--container);
+    margin: auto;
+    padding: 60px 20px;
 }
 
-.section-heading {
-  margin-bottom:
-    40px;
+.section h2 {
+    font-size: 32px;
 }
 
-.section-heading h2,
-.about h2,
-.reservation h2 {
-  margin:
-    0;
-
-  font-size:
-    clamp(
-      2rem,
-      5vw,
-      3.5rem
-    );
+.section p {
+    color: var(--muted);
 }
 
 /* =========================
-   FOOD GRID
+   7. Project Grid
 ========================= */
 
-.food-grid {
-  display: grid;
-
-  grid-template-columns:
-    repeat(
-      3,
-      minmax(0, 1fr)
-    );
-
-  gap: 24px;
+.project-container {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 20px;
 }
 
-.food-card {
-  overflow: hidden;
-
-  background:
-    var(--surface);
-
-  border:
-    1px solid var(--border);
-
-  border-radius:
-    var(--radius);
-
-  transition:
-    transform 0.25s ease,
-    box-shadow 0.25s ease;
+.project-card {
+    padding: 25px;
+    background-color: var(--surface);
+    border: 1px solid #e2e8f0;
+    border-radius: var(--radius);
+    box-shadow: 0 5px 20px rgb(0 0 0 / 5%);
 }
 
-.food-card:hover {
-  transform:
-    translateY(-6px);
-
-  box-shadow:
-    0 15px 40px
-    rgba(0, 0, 0, 0.1);
-}
-
-.food-card img {
-  width: 100%;
-
-  height: 240px;
-
-  object-fit:
-    cover;
-
-  display: block;
-}
-
-.food-content {
-  padding:
-    24px;
-}
-
-.food-content h3 {
-  margin:
-    0 0 8px;
-
-  font-size:
-    24px;
-}
-
-.food-content p {
-  color:
-    var(--muted);
-}
-
-.food-content strong {
-  font-size:
-    20px;
-
-  color:
-    var(--primary);
+.project-card h3 {
+    color: var(--primary);
 }
 
 /* =========================
-   ABOUT
+   8. Contact
 ========================= */
 
-.about {
-  background:
-    white;
-}
-
-.about-grid {
-  display: grid;
-
-  grid-template-columns:
-    2fr 1fr;
-
-  gap: 40px;
-
-  align-items: center;
-}
-
-.about-box {
-  min-height:
-    250px;
-
-  display: flex;
-
-  flex-direction: column;
-
-  justify-content: center;
-
-  align-items: center;
-
-  border-radius:
-    var(--radius);
-
-  background:
-    #fff7ed;
-
-  text-align:
-    center;
-}
-
-.about-box strong {
-  font-size:
-    64px;
-
-  color:
-    var(--primary);
-}
-
-.about-box span {
-  color:
-    var(--muted);
+.contact {
+    padding: 40px 20px;
+    background-color: #eff6ff;
+    border-radius: var(--radius);
 }
 
 /* =========================
-   RESERVATION
-========================= */
-
-.reservation-card {
-  max-width:
-    700px;
-
-  margin-inline:
-    auto;
-
-  padding:
-    40px;
-
-  background:
-    white;
-
-  border:
-    1px solid var(--border);
-
-  border-radius:
-    var(--radius);
-}
-
-.reservation-form {
-  display: grid;
-
-  gap: 20px;
-
-  margin-top:
-    30px;
-}
-
-.reservation-form label {
-  display: grid;
-
-  gap: 8px;
-
-  font-weight:
-    600;
-}
-
-.reservation-form input {
-  width: 100%;
-
-  padding:
-    13px 14px;
-
-  border:
-    1px solid #d1d5db;
-
-  border-radius:
-    8px;
-
-  font: inherit;
-}
-
-.reservation-form input:focus {
-  outline:
-    3px solid
-    rgba(194, 65, 12, 0.2);
-
-  border-color:
-    var(--primary);
-}
-
-/* =========================
-   FOOTER
+   9. Footer
 ========================= */
 
 .footer {
-  padding:
-    30px 0;
-
-  background:
-    #111827;
-
-  color:
-    white;
-
-  text-align:
-    center;
+    padding: 30px 20px;
+    color: var(--muted);
+    text-align: center;
 }
 
 /* =========================
-   RESPONSIVE
+   10. Tablet Responsive
 ========================= */
 
-@media (max-width: 800px) {
+@media (max-width: 900px) {
+    .hero {
+        grid-template-columns: 1fr;
+    }
 
-  .menu {
-    display: none;
-  }
-
-  .food-grid {
-    grid-template-columns:
-      repeat(
-        2,
-        minmax(0, 1fr)
-      );
-  }
-
-  .about-grid {
-    grid-template-columns:
-      1fr;
-  }
-
-}
-
-@media (max-width: 550px) {
-
-  .nav-button {
-    display: none;
-  }
-
-  .food-grid {
-    grid-template-columns:
-      1fr;
-  }
-
-  .section {
-    padding-block:
-      60px;
-  }
-
-  .reservation-card {
-    padding:
-      25px;
-  }
-
-  .hero-actions {
-    flex-direction:
-      column;
-  }
-
-  .hero-actions .button {
-    text-align:
-      center;
-  }
-
+    .project-container {
+        grid-template-columns: repeat(2, 1fr);
+    }
 }
 
 /* =========================
-   ACCESSIBILITY
+   11. Mobile Responsive
 ========================= */
 
-:focus-visible {
-  outline:
-    3px solid
-    var(--primary);
+@media (max-width: 600px) {
+    .header {
+        align-items: flex-start;
+        flex-direction: column;
+    }
 
-  outline-offset:
-    3px;
+    .navbar {
+        gap: 12px;
+    }
+
+    .project-container {
+        grid-template-columns: 1fr;
+    }
+
+    .hero {
+        min-height: auto;
+    }
 }
+
+/* =========================
+   12. Reduced Motion
+========================= */
 
 @media (prefers-reduced-motion: reduce) {
+    html {
+        scroll-behavior: auto;
+    }
 
-  *,
-  *::before,
-  *::after {
-    animation-duration:
-      0.01ms !important;
-
-    animation-iteration-count:
-      1 !important;
-
-    transition-duration:
-      0.01ms !important;
-
-    scroll-behavior:
-      auto !important;
-  }
-
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+    }
 }
 ```
 
----
+### Run the project
 
-# 52. CSS Learning Roadmap
+1. Create a folder called `css-portfolio`.
+2. Create `index.html`.
+3. Create `style.css`.
+4. Copy the HTML code into `index.html`.
+5. Copy the CSS code into `style.css`.
+6. Open `index.html` in your browser.
+7. Resize the browser to test different screen sizes.
 
-Follow this order when learning CSS.
+Replace the example content and email address with your own information.
 
-## 🟢 Beginner
+# 31. Practice Exercises
 
-Learn:
+Practice is necessary to become a professional CSS developer.
 
-```text
-1. CSS Introduction
-2. Syntax
-3. Selectors
-4. Colors
-5. Units
-6. Fonts
-7. Text
-8. Backgrounds
-9. Borders
-10. Width / Height
-11. Margin
-12. Padding
-13. Box Model
-14. Display
-```
+### Beginner Exercises
 
----
+- Change background colors.
+- Change font sizes and font families.
+- Create a simple profile card.
+- Practice padding and margin.
+- Create buttons.
+- Practice classes and IDs.
 
-## 🟡 Intermediate
+### Intermediate Exercises
 
-Then learn:
+- Build a responsive navigation bar.
+- Create a three-column layout.
+- Build a login form.
+- Create a Flexbox card layout.
+- Create a Grid image gallery.
+- Practice media queries.
 
-```text
-15. Position
-16. z-index
-17. Overflow
-18. Pseudo-classes
-19. Pseudo-elements
-20. Combinators
-21. Specificity
-22. Flexbox
-23. Grid
-24. Responsive Design
-25. Media Queries
-26. Transitions
-27. Transforms
-28. Animations
-29. Gradients
-30. Shadows
-```
+### Advanced Exercises
 
----
+- Build an admin dashboard.
+- Create a responsive portfolio.
+- Create a dark and light theme using custom properties.
+- Use container queries.
+- Organize CSS with BEM.
+- Create animations with reduced-motion support.
+- Organize CSS using cascade layers.
 
-## 🔴 Advanced
+### Mini Projects
 
-Then learn:
+1. Personal Portfolio Website.
+2. Responsive Landing Page.
+3. Admin Dashboard.
+4. Login and Registration Page.
+5. E-commerce Product Page.
+6. Responsive Image Gallery.
+7. Pricing Table.
+8. Dashboard UI.
 
-```text
-31. CSS Variables
-32. calc()
-33. min()
-34. max()
-35. clamp()
-36. CSS Nesting
-37. Logical Properties
-38. Object Fit
-39. Filters
-40. Custom Fonts
-41. CSS Layers
-42. Container Queries
-43. Dark Mode
-44. Accessibility
-45. CSS Architecture
-46. Performance
-47. Design Systems
-48. Component-based CSS
-```
+# 32. CSS Cheat Sheet
 
----
+| Task | CSS |
+|---|---|
+| Text color | `color: red;` |
+| Background | `background-color: white;` |
+| Text size | `font-size: 20px;` |
+| Bold text | `font-weight: bold;` |
+| Center text | `text-align: center;` |
+| Inner spacing | `padding: 20px;` |
+| Outer spacing | `margin: 20px;` |
+| Rounded corners | `border-radius: 10px;` |
+| Shadow | `box-shadow: 0 5px 10px #ccc;` |
+| Flexbox | `display: flex;` |
+| Grid | `display: grid;` |
+| Grid center | `place-items: center;` |
+| Space between | `justify-content: space-between;` |
+| Responsive CSS | `@media (max-width: 768px) { ... }` |
+| Hover | `:hover` |
+| Focus | `:focus-visible` |
+| Position | `position: relative;` |
+| Hide overflow | `overflow: hidden;` |
+| Animation | `animation: pulse 1s infinite;` |
+| Transition | `transition: all 0.3s ease;` |
+| CSS variable | `--primary: blue;` |
+| Use variable | `var(--primary)` |
 
-# 🧠 CSS Mental Model
+# 33. Recommended Learning Order
 
-When building a website, think about CSS in this order:
+Follow this sequence to learn CSS effectively:
 
-```text
-HTML
- ↓
-Select elements
- ↓
-Set box model
- ↓
-Set typography
- ↓
-Choose layout
- ↓
-Flexbox / Grid
- ↓
-Responsive design
- ↓
-Interactions
- ↓
-Transitions
- ↓
-Animations
- ↓
-Accessibility
- ↓
-Performance
-```
+1. CSS syntax and basic selectors.
+2. Colors and CSS units.
+3. Box model.
+4. Display and visibility.
+5. Typography.
+6. Backgrounds, borders, and shadows.
+7. Pseudo-classes and pseudo-elements.
+8. Positioning and z-index.
+9. Flexbox.
+10. CSS Grid.
+11. Responsive design.
+12. Forms and accessibility.
+13. Transitions and transforms.
+14. CSS animations.
+15. CSS custom properties.
+16. Advanced selectors.
+17. Container queries.
+18. Cascade layers and CSS nesting.
+19. BEM and CSS architecture.
+20. Debugging and performance.
+21. Complete real-world projects.
 
 ---
 
-# 📌 Important CSS Properties Cheat Sheet
+# Official CSS Documentation
 
-## Layout
+Use these trusted resources for further study:
 
-```css
-display
-position
-top
-right
-bottom
-left
-z-index
-```
-
-## Box Model
-
-```css
-width
-height
-margin
-padding
-border
-box-sizing
-```
-
-## Flexbox
-
-```css
-display: flex
-flex-direction
-justify-content
-align-items
-flex-wrap
-gap
-flex
-flex-grow
-flex-shrink
-```
-
-## Grid
-
-```css
-display: grid
-grid-template-columns
-grid-template-rows
-grid-column
-grid-row
-gap
-place-items
-```
-
-## Typography
-
-```css
-font-family
-font-size
-font-weight
-font-style
-line-height
-letter-spacing
-text-align
-text-decoration
-text-transform
-```
-
-## Background
-
-```css
-background
-background-color
-background-image
-background-size
-background-position
-background-repeat
-```
-
-## Effects
-
-```css
-opacity
-box-shadow
-text-shadow
-filter
-transform
-transition
-animation
-```
-
-## Responsive
-
-```css
-@media
-@container
-clamp()
-min()
-max()
-```
+- [MDN CSS Documentation](https://developer.mozilla.org/en-US/docs/Web/CSS)
+- [MDN CSS Guides](https://developer.mozilla.org/en-US/docs/Web/CSS/Guides)
+- [MDN CSS Reference](https://developer.mozilla.org/en-US/docs/Web/CSS/Reference)
+- [web.dev Learn CSS](https://web.dev/learn/css/)
+- [W3C CSS](https://www.w3.org/Style/CSS/)
 
 ---
 
-# 🎯 Final CSS Checklist
+**Final Advice**
 
-Before considering yourself comfortable with CSS, you should be able to:
+Do not just memorize CSS properties. Practice writing CSS every day, build real projects, inspect your pages with Developer Tools, and test your layouts on different screen sizes.
 
-* [ ] Understand CSS syntax
-* [ ] Use selectors
-* [ ] Understand specificity
-* [ ] Use colors
-* [ ] Use CSS units
-* [ ] Style typography
-* [ ] Understand the box model
-* [ ] Use margin and padding
-* [ ] Use `display`
-* [ ] Understand positioning
-* [ ] Use Flexbox
-* [ ] Use CSS Grid
-* [ ] Build responsive layouts
-* [ ] Use media queries
-* [ ] Create hover effects
-* [ ] Use transitions
-* [ ] Use transforms
-* [ ] Create animations
-* [ ] Use CSS variables
-* [ ] Use `calc()`
-* [ ] Use `clamp()`
-* [ ] Understand container queries
-* [ ] Create dark mode
-* [ ] Consider accessibility
-* [ ] Organize large CSS projects
-* [ ] Optimize CSS
-* [ ] Build complete responsive websites
-
----
-
-# 🇰🇭 សង្ខេបជាភាសាខ្មែរ
-
-CSS គឺជាផ្នែកសំខាន់មួយសម្រាប់ Frontend Development។
-
-ចងចាំ៖
-
-```text
-HTML
-= Structure
-= រចនាសម្ព័ន្ធ
-
-CSS
-= Style + Layout
-= រូបរាង + ការរៀបចំ
-
-JavaScript
-= Behavior
-= មុខងារ / អន្តរកម្ម
-```
-
-លំដាប់ដែលគួររៀន៖
-
-```text
-CSS Basics
-     ↓
-Selectors
-     ↓
-Box Model
-     ↓
-Display
-     ↓
-Position
-     ↓
-Flexbox
-     ↓
-Grid
-     ↓
-Responsive Design
-     ↓
-Animation
-     ↓
-CSS Variables
-     ↓
-Advanced CSS
-     ↓
-Accessibility
-     ↓
-Performance
-     ↓
-Real Projects
-```
-
-**គោលដៅសំខាន់បំផុត មិនមែនចាំ CSS properties ទាំងអស់ទេ។**
-
-ត្រូវយល់ថា៖
-
-> **"How does CSS calculate size, position, layout, and cascade?"**
-
-នៅពេលយល់ពី **Box Model + Cascade + Flexbox + Grid + Responsive Design** អ្នកនឹងអាចបង្កើត UI ភាគច្រើនដែលត្រូវការសម្រាប់ Web Development។
-
----
-
-# 🚀 Recommended Practice Projects
-
-After completing this guide, build these projects:
-
-```text
-1. Profile Card
-2. Login Page
-3. Registration Page
-4. Landing Page
-5. Portfolio Website
-6. Product Page
-7. Pricing Page
-8. Dashboard
-9. Restaurant Website
-10. E-commerce Website
-11. Admin Panel
-12. Responsive Blog
-13. SaaS Landing Page
-14. Company Website
-15. Full Responsive Web Application UI
-```
-
----
-
-# ⭐ Final Advice
-
-Don't learn CSS only by memorizing properties.
-
-Learn by building.
-
-```text
-Learn
- ↓
-Write Code
- ↓
-Break It
- ↓
-Debug It
- ↓
-Understand Why
- ↓
-Build Project
- ↓
-Repeat
-```
-
-The most important CSS concepts to master are:
-
-```text
-1. Box Model
-2. Cascade
-3. Specificity
-4. Flexbox
-5. Grid
-6. Responsive Design
-7. Positioning
-8. CSS Variables
-9. Accessibility
-10. Component Architecture
-```
-
-Once these concepts become natural, advanced CSS becomes much easier.
+The goal is to understand how the browser calculates layout, applies the cascade, and renders your designs.
